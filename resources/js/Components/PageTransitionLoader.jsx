@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { router } from '@inertiajs/react';
 
-export default function PageTransitionLoader({ initialComponent }) {
-    const [currentComponent, setCurrentComponent] = useState(initialComponent ?? '');
-
+export default function PageTransitionLoader() {
     const [visible, setVisible] = useState(true);
     const [animating, setAnimating] = useState(true);
     const [isMjs, setIsMjs] = useState(false);
@@ -19,13 +17,6 @@ export default function PageTransitionLoader({ initialComponent }) {
 
     const [pageLoaded, setPageLoaded] = useState(false);
     const [loaderSessionId, setLoaderSessionId] = useState(0);
-
-    useEffect(() => {
-        const unbind = router.on('navigate', (e) => {
-            setCurrentComponent(e.detail.page.component ?? '');
-        });
-        return unbind;
-    }, []);
 
     // Initial mount loading phase (runs on initial page visit)
     useEffect(() => {
@@ -155,9 +146,6 @@ export default function PageTransitionLoader({ initialComponent }) {
             return () => clearTimeout(timer);
         }
     }, [mjsSequenceDone, colsihSequenceDone, pageLoaded, isMjs, isReturningFromMjs]);
-
-    // Early return AFTER all hooks — admin pages don't show the transition loader
-    if (currentComponent.startsWith('Admin/')) return null;
 
     if (!animating) return null;
 

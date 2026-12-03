@@ -2,12 +2,16 @@ import { Head, Link } from '@inertiajs/react';
 import { useState } from 'react';
 import AppLayout from '@/Layouts/AppLayout';
 import { mediaUrl } from '@/utils/mediaUrl';
+import { fluido } from '@/utils/fluido';
 
 import { getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '@/utils/youtube';
 
 function toEmbedUrl(url) {
     return getYouTubeEmbedUrl(url);
 }
+
+// En móvil se reduce el relleno definido en cada bloque para aprovechar el ancho
+const PADDING_MOVIL = { 'p-2': 'p-0 md:p-2', 'p-4': 'p-0 md:p-4', 'p-6': 'p-0 md:p-6', 'p-8': 'p-1 md:p-8', 'p-12': 'p-2 md:p-12' };
 
 const BG_MAP = {
     'from-blue-50 to-indigo-50':  '#EEF2FF',
@@ -30,16 +34,16 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
             const btnColor  = bloque.color_boton || '#003C8F';
             const heroAlign = blkStyles.align   || 'center';
             return (
-                <div className="py-10 md:py-16 w-full" style={{ textAlign: heroAlign }}>
+                <div className="py-4 md:py-16 w-full break-words" style={{ textAlign: heroAlign }}>
                     {tagline && (
                         <span className="inline-block bg-indigo-100 text-indigo-600 font-extrabold text-[10px] uppercase tracking-widest px-4 py-1 rounded-full mb-5">
                             {tagline}
                         </span>
                     )}
-                    <h1 className="leading-tight" style={{ fontSize: blkStyles.fontSize || '2.5rem', fontWeight: blkStyles.fontWeight || '900', color: blkStyles.textColor || '#08111F' }}>{titHero}</h1>
-                    {subtit && <p className="mt-4 font-medium leading-relaxed max-w-2xl mx-auto" style={{ color: blkStyles.textColor ? blkStyles.textColor + '99' : '#64748b', fontSize: blkStyles.fontSize ? `calc(${blkStyles.fontSize} * 0.45)` : '1rem' }}>{subtit}</p>}
+                    <h1 className="leading-tight" style={{ fontSize: fluido(blkStyles.fontSize || '40px'), fontWeight: blkStyles.fontWeight || '900', color: blkStyles.textColor || '#08111F' }}>{titHero}</h1>
+                    {subtit && <p className="mt-3 md:mt-4 font-medium leading-relaxed max-w-2xl mx-auto whitespace-pre-line" style={{ color: blkStyles.textColor ? blkStyles.textColor + '99' : '#64748b', fontSize: blkStyles.fontSize ? fluido(blkStyles.fontSize, 0.45) : '1rem' }}>{subtit}</p>}
                     {btnTxt && (
-                        <a href={btnUrl} className="inline-block mt-6 px-8 py-3 rounded-xl font-bold text-white text-sm shadow-md hover:opacity-90 transition" style={{ backgroundColor: btnColor }}>
+                        <a href={btnUrl} className="block sm:inline-block text-center mt-5 md:mt-6 px-8 py-3.5 sm:py-3 rounded-xl font-bold text-white text-sm shadow-md hover:opacity-90 transition" style={{ backgroundColor: btnColor }}>
                             {btnTxt}
                         </a>
                     )}
@@ -49,10 +53,10 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
 
         case 'titulo': {
             const lvl = bloque.level || 'h3';
-            const sizeMap = { h2: '2rem', h3: '1.5rem', h4: '1.125rem' };
+            const sizeMap = { h2: '32px', h3: '24px', h4: '18px' };
             const Tag = ['h2','h3','h4'].includes(lvl) ? lvl : 'h3';
             const titStyle = {
-                fontSize:   blkStyles.fontSize  || sizeMap[lvl] || '1.5rem',
+                fontSize:   fluido(blkStyles.fontSize || sizeMap[lvl] || '24px'),
                 fontWeight: blkStyles.fontWeight || '800',
                 color:      blkStyles.textColor  || '#08111F',
                 textAlign:  blkStyles.align      || 'left',
@@ -60,7 +64,7 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
             if (blkStyles.fontStyle)      titStyle.fontStyle      = blkStyles.fontStyle;
             if (blkStyles.textDecoration) titStyle.textDecoration = blkStyles.textDecoration;
             return (
-                <Tag className="tracking-tight leading-tight pt-4" style={titStyle}>
+                <Tag className="tracking-tight leading-tight pt-2 md:pt-4 break-words" style={titStyle}>
                     {bloque.contenido}
                 </Tag>
             );
@@ -71,8 +75,8 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
 
             // Prefer new editor styles over legacy formato fields
             const inlineStyle = {};
-            if (blkStyles.fontSize)      inlineStyle.fontSize      = blkStyles.fontSize;
-            else if (formato.size === 'muy-grande') inlineStyle.fontSize = '1.75rem';
+            if (blkStyles.fontSize)      inlineStyle.fontSize      = fluido(blkStyles.fontSize);
+            else if (formato.size === 'muy-grande') inlineStyle.fontSize = fluido('28px');
             else if (formato.size === 'grande')     inlineStyle.fontSize = '1.125rem';
 
             if (blkStyles.fontWeight)    inlineStyle.fontWeight    = blkStyles.fontWeight;
@@ -90,10 +94,14 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
             else if (formato.color === 'azul')   inlineStyle.color = '#001659';
             else                                 inlineStyle.color = '#475569';
 
-            if (blkStyles.align) inlineStyle.textAlign = blkStyles.align;
+            // En móvil los párrafos largos o alineados a la derecha se leen a la izquierda; desde md se respeta el diseño
+            const alinearEnMovil = blkStyles.align && blkStyles.align !== 'left'
+                && (blkStyles.align !== 'center' || String(bloque.contenido || '').length > 120);
+            if (alinearEnMovil) inlineStyle['--al'] = blkStyles.align;
+            else if (blkStyles.align) inlineStyle.textAlign = blkStyles.align;
 
             return (
-                <p className="leading-relaxed whitespace-pre-line text-base" style={inlineStyle}>
+                <p className={`leading-relaxed whitespace-pre-line text-base break-words ${alinearEnMovil ? 'text-left md:[text-align:var(--al)]' : ''}`} style={inlineStyle}>
                     {bloque.contenido}
                 </p>
             );
@@ -168,8 +176,8 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
 
         case 'cita':
             return (
-                <blockquote className="bg-slate-50 border-l-4 border-blue-600 p-6 rounded-r-2xl italic w-full"
-                    style={{ textAlign: blkStyles.align || 'left', color: blkStyles.textColor || '#334155', fontSize: blkStyles.fontSize || '1.125rem', fontWeight: blkStyles.fontWeight || '500' }}>
+                <blockquote className="bg-slate-50 border-l-4 border-blue-600 p-4 md:p-6 rounded-r-2xl italic w-full break-words"
+                    style={{ textAlign: blkStyles.align || 'left', color: blkStyles.textColor || '#334155', fontSize: fluido(blkStyles.fontSize || '18px'), fontWeight: blkStyles.fontWeight || '500' }}>
                     {bloque.contenido}
                     {bloque.autor && (
                         <span className="block text-xs font-bold text-blue-600 uppercase tracking-wider mt-3 not-italic">— {bloque.autor}</span>
@@ -181,11 +189,11 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
             const titulo = bloque.titulo || 'Información';
             const items  = (bloque.items || '').split('\n').filter(x => x.trim());
             return (
-                <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-6 space-y-3 w-full" style={{ textAlign: blkStyles.align || 'left' }}>
+                <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 md:p-6 space-y-3 w-full break-words" style={{ textAlign: blkStyles.align || 'left' }}>
                     <div className="flex items-center gap-2 text-blue-600">
                         <span className="font-extrabold text-sm uppercase tracking-wide">{titulo}</span>
                     </div>
-                    <ul className="space-y-2 font-semibold list-disc list-inside" style={{ color: blkStyles.textColor || '#475569', fontSize: blkStyles.fontSize || '0.75rem' }}>
+                    <ul className="space-y-2 font-semibold list-disc pl-5 md:pl-0 md:list-inside" style={{ color: blkStyles.textColor || '#475569', fontSize: blkStyles.fontSize || '0.75rem' }}>
                         {items.map((item, idx) => <li key={idx}>{item}</li>)}
                     </ul>
                 </div>
@@ -196,12 +204,12 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
             const tituloL = bloque.titulo || '';
             const items   = (bloque.items || '').split('\n').filter(x => x.trim());
             const listColor = blkStyles.textColor || '#475569';
-            const listSize  = blkStyles.fontSize  || '1rem';
+            const listSize  = fluido(blkStyles.fontSize || '16px');
             const listAlign = blkStyles.align     || 'left';
             return (
                 <div className="w-full space-y-2" style={{ textAlign: listAlign }}>
                     {tituloL && <p className="font-bold text-base" style={{ color: blkStyles.textColor || '#1e293b' }}>{tituloL}</p>}
-                    <ul className="space-y-1.5 list-disc list-inside">
+                    <ul className="space-y-1.5 list-disc pl-5 md:pl-0 md:list-inside break-words">
                         {items.map((item, idx) => (
                             <li key={idx} className="font-medium leading-relaxed" style={{ color: listColor, fontSize: listSize }}>{item}</li>
                         ))}
@@ -219,7 +227,7 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
                 <div className="w-full py-2" style={{ textAlign: blkStyles.align || 'center' }}>
                     <a
                         href={btnHref}
-                        className="inline-block px-10 py-3.5 rounded-xl font-bold text-sm shadow-md hover:opacity-90 active:scale-95 transition"
+                        className="block sm:inline-block text-center px-6 sm:px-10 py-4 sm:py-3.5 rounded-xl font-bold text-sm shadow-md hover:opacity-90 active:scale-95 transition"
                         style={{ backgroundColor: btnColor, color: btnTextColor }}
                     >
                         {btnText}
@@ -246,7 +254,7 @@ export default function NoticiasShow({ noticia, relacionadas }) {
 
     const formatDate = (dateStr) => {
         try {
-            return new Date(dateStr).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+            return new Date(dateStr).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
         } catch { return dateStr; }
     };
 
@@ -268,18 +276,18 @@ export default function NoticiasShow({ noticia, relacionadas }) {
     return (
         <AppLayout>
             <Head title={`${noticia.titulo} | COLSIH`} />
-            <div className="min-h-screen bg-slate-50/50 pt-28 lg:pt-36 pb-20">
-                <div className="max-w-7xl mx-auto px-4 md:px-8 w-full">
+            <div className="min-h-screen bg-slate-50/50 pt-24 md:pt-28 lg:pt-36 pb-24 md:pb-20">
+                <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-8 w-full">
 
-                    <article className="space-y-8">
-                        <header className="space-y-4 text-center lg:text-left flex flex-col items-center lg:items-start">
+                    <article className="space-y-5 md:space-y-8">
+                        <header className="space-y-3 md:space-y-4 px-1 sm:px-0 text-left flex flex-col items-start">
                             <span className={`inline-block text-[11px] font-extrabold uppercase tracking-widest px-4 py-2 rounded-full border ${getCategoryStyles(noticia.categoria)}`}>
                                 {categoryLabel(noticia.categoria)}
                             </span>
-                            <h1 className="text-2xl sm:text-4xl lg:text-[52px] font-black text-[#08111F] leading-[1.15] tracking-tight">
+                            <h1 className="text-[27px] sm:text-4xl lg:text-[52px] font-black text-[#08111F] leading-[1.15] tracking-tight break-words">
                                 {noticia.titulo}
                             </h1>
-                            <div className="flex items-center justify-center lg:justify-start gap-6 text-xs text-slate-400 font-bold border-b border-slate-100 pb-6 w-full">
+                            <div className="flex items-center justify-start gap-6 text-xs text-slate-400 font-bold border-b border-slate-100 pb-4 md:pb-6 w-full">
                                 <time className="flex items-center gap-1.5" dateTime={noticia.publicado_en}>
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -292,37 +300,38 @@ export default function NoticiasShow({ noticia, relacionadas }) {
                         {/* Portada - Ocultada si no hay imagen de portada */}
                         {noticia.imagen && (
                             <div onClick={() => setSelectedImage(mediaUrl(noticia.imagen))}
-                                className="w-full rounded-[32px] overflow-hidden border border-slate-100 shadow-md cursor-zoom-in group">
+                                className="w-full rounded-2xl md:rounded-[32px] overflow-hidden border border-slate-100 shadow-md cursor-zoom-in group">
                                 <img src={mediaUrl(noticia.imagen)} alt={noticia.titulo}
                                     className="w-full h-auto max-h-[600px] object-cover transition duration-700 group-hover:scale-[1.02]" />
                             </div>
                         )}
 
                         {/* Contenido del tablero (Full width flex wrap) */}
-                        <div className="bg-white border border-slate-100 rounded-[32px] p-5 sm:p-8 md:p-12 shadow-xs space-y-6">
+                        <div className="bg-white border border-slate-100 rounded-2xl md:rounded-[32px] p-4 sm:p-8 md:p-12 shadow-xs space-y-5 md:space-y-6">
                             {noticia.resumen && (
-                                <div className="border-l-4 border-[#800A15] pl-6 py-1.5 text-left mb-6">
-                                    <p className="text-lg md:text-[22px] font-bold text-slate-700 leading-relaxed">
+                                <div className="border-l-4 border-[#800A15] pl-4 md:pl-6 py-1 md:py-1.5 text-left mb-4 md:mb-6">
+                                    <p className="text-base md:text-[22px] font-bold text-slate-700 leading-relaxed">
                                         {noticia.resumen}
                                     </p>
                                 </div>
                             )}
 
-                            <div className="flex flex-wrap -mx-3 items-start">
+                            <div className="flex flex-wrap -mx-1 md:-mx-3 items-start">
                                 {bloques.length > 0 ? (
                                     bloques.map((bloque, idx) => {
                                         const width = bloque.width || 'completo';
-                                        const widthClass = width === 'cuarto' ? 'w-full md:w-1/4 px-3 mb-6' : (width === 'mediano' ? 'w-full md:w-1/2 px-3 mb-6' : (width === 'tres-cuartos' ? 'w-full md:w-3/4 px-3 mb-6' : 'w-full px-3 mb-6'));
+                                        const anchos = { cuarto: 'md:w-1/4', mediano: 'md:w-1/2', 'tres-cuartos': 'md:w-3/4' };
+                                        const widthClass = `w-full min-w-0 ${anchos[width] || ''} px-1 md:px-3 mb-4 md:mb-6`;
                                         const bs = bloque.styles || {};
-                                        const paddingCls = bs.padding      || '';
                                         const radiusCls  = bs.borderRadius || '';
                                         const shadowCls  = bs.shadow       || '';
                                         const bgColor    = BG_MAP[bs.bgGradient] || null;
+                                        const paddingCls = bgColor ? 'p-4 md:p-6' : (PADDING_MOVIL[bs.padding] ?? bs.padding ?? '');
                                         const hiddenCls  = bs.hiddenOnMobile ? 'hidden md:block' : '';
                                         const containerStyle = {};
                                         if (bgColor)          containerStyle.backgroundColor = bgColor;
                                         if (bs.textColor)     containerStyle.color           = bs.textColor;
-                                        if (bs.fontSize)      containerStyle.fontSize        = bs.fontSize;
+                                        if (bs.fontSize)      containerStyle.fontSize        = fluido(bs.fontSize);
                                         if (bs.fontWeight)    containerStyle.fontWeight      = bs.fontWeight;
                                         if (bs.fontStyle)     containerStyle.fontStyle       = bs.fontStyle;
                                         if (bs.textDecoration)containerStyle.textDecoration  = bs.textDecoration;
@@ -355,9 +364,9 @@ export default function NoticiasShow({ noticia, relacionadas }) {
                             </div>
                         </div>
 
-                        <div className="text-left pt-4">
+                        <div className="text-left md:pt-4">
                             <Link href="/noticias"
-                                className="inline-flex items-center gap-2.5 text-xs font-extrabold text-slate-500 hover:text-[#800A15] bg-white hover:bg-slate-50 border border-slate-100 px-6 py-3.5 rounded-full shadow-xs hover:shadow-sm transition-all cursor-pointer active:scale-95">
+                                className="flex sm:inline-flex justify-center items-center gap-2.5 text-xs font-extrabold text-slate-500 hover:text-[#800A15] bg-white hover:bg-slate-50 border border-slate-100 px-6 py-3.5 rounded-full shadow-xs hover:shadow-sm transition-all cursor-pointer active:scale-95">
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
                                 </svg>
@@ -365,6 +374,26 @@ export default function NoticiasShow({ noticia, relacionadas }) {
                             </Link>
                         </div>
                     </article>
+
+                    {relacionadas?.length > 0 && (
+                        <section className="mt-10 md:mt-16">
+                            <h2 className="text-lg md:text-2xl font-black text-[#08111F] mb-4 md:mb-6 px-1 sm:px-0">Más publicaciones</h2>
+                            <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory -mx-3 px-3 scroll-px-3 md:mx-0 md:px-0 pb-3">
+                                {relacionadas.map((r) => (
+                                    <Link key={r.id} href={`/noticias/${r.slug}`}
+                                        className="snap-start shrink-0 w-[78%] sm:w-[46%] md:w-auto bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+                                        {r.imagen && (
+                                            <img src={mediaUrl(r.imagen)} alt={r.titulo} loading="lazy" className="w-full aspect-video object-cover" />
+                                        )}
+                                        <div className="p-4 space-y-1.5">
+                                            <time className="text-[11px] font-bold text-slate-400 uppercase tracking-wide" dateTime={r.publicado_en}>{formatDate(r.publicado_en)}</time>
+                                            <h3 className="text-sm font-extrabold text-[#08111F] leading-snug line-clamp-2">{r.titulo}</h3>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+                        </section>
+                    )}
 
                 </div>
             </div>

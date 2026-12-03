@@ -20,7 +20,7 @@ const CATEGORIAS = [
 
 export default function NoticiasIndex({ noticias, categoriaActual }) {
     function filtrarPorCategoria(categoria) {
-        router.get('/noticias', categoria ? { categoria } : {}, { preserveState: true });
+        router.get('/noticias', categoria ? { categoria } : {}, { preserveState: true, preserveScroll: true });
     }
 
     const formatDate = (dateStr) => {
@@ -28,7 +28,8 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
             return new Date(dateStr).toLocaleDateString('es-CO', {
                 day: 'numeric',
                 month: 'long',
-                year: 'numeric'
+                year: 'numeric',
+                timeZone: 'UTC'
             });
         } catch {
             return dateStr;
@@ -51,7 +52,7 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
             `}} />
 
             {/* 1. HERO SECTION (Premium Dark Blue matching layout style) */}
-            <section className="relative pt-36 pb-32 md:pt-44 md:pb-40 bg-[#08111F] overflow-hidden select-none">
+            <section className="relative pt-28 pb-14 md:pt-44 md:pb-40 bg-[#08111F] overflow-hidden select-none">
                 
                 {/* Dotted Grid Backdrop Decoration */}
                 <div 
@@ -67,19 +68,19 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
                 <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[400px] h-[400px] bg-[#800A15]/8 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
                 <div className="max-w-[1240px] mx-auto px-6 relative z-10 text-center lg:text-left">
-                    <div className="max-w-3xl mx-auto lg:mx-0 space-y-6 flex flex-col items-center lg:items-start">
+                    <div className="max-w-3xl mx-auto lg:mx-0 space-y-3 md:space-y-6 flex flex-col items-center lg:items-start">
                         <ScrollReveal distance="translate-y-6">
                             <span className="text-amber-400 text-xs md:text-[13px] font-black tracking-[3px] uppercase block font-sans">
                                 Boletín Escolar
                             </span>
                         </ScrollReveal>
                         <ScrollReveal distance="translate-y-6" delay={150}>
-                            <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-black text-white leading-[1.05] tracking-tight font-sans">
+                            <h1 className="text-[34px] sm:text-5xl lg:text-[64px] font-black text-white leading-[1.05] tracking-tight font-sans">
                                 Noticias COLSIH
                             </h1>
                         </ScrollReveal>
                         <ScrollReveal distance="translate-y-6" delay={300}>
-                            <p className="text-lg md:text-[20px] font-medium text-slate-300 leading-relaxed max-w-2xl font-sans">
+                            <p className="text-sm sm:text-lg md:text-[20px] font-medium text-slate-300 leading-relaxed max-w-2xl font-sans">
                                 Mantente al día con las últimas novedades, comunicados oficiales, logros y eventos de nuestra comunidad educativa salesiana.
                             </p>
                         </ScrollReveal>
@@ -103,18 +104,18 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
             </section>
 
             {/* 2. MAIN LAYOUT (Single-Column Premium Content Layout) */}
-            <section className="relative py-20 bg-white dark:bg-slate-950 overflow-hidden select-none">
-                <div className="max-w-[1240px] mx-auto px-6">
+            <section className="relative pt-5 pb-24 md:py-20 bg-white dark:bg-slate-950 overflow-hidden select-none">
+                <div className="max-w-[1240px] mx-auto px-4 md:px-6">
                     
                     {/* Centered category sliding selector tabs bar */}
-                    <div className="flex items-center gap-3 overflow-x-auto pb-4 mb-14 no-scrollbar w-full select-none snap-x">
+                    <div className="flex items-center gap-2 md:gap-3 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 pb-4 mb-4 md:mb-14 no-scrollbar select-none">
                         {CATEGORIAS.map((cat) => {
                             const isActive = categoriaActual === cat.value || (!categoriaActual && cat.value === '');
                             return (
                                 <button
                                     key={cat.value}
                                     onClick={() => filtrarPorCategoria(cat.value)}
-                                    className={`px-6 py-3 rounded-full font-bold text-xs uppercase tracking-wider shrink-0 snap-center transition-all duration-300 cursor-pointer ${
+                                    className={`px-5 md:px-6 py-3 min-h-11 rounded-full font-bold text-xs uppercase tracking-wider shrink-0 transition-all duration-300 cursor-pointer ${
                                         isActive
                                             ? 'bg-[#800A15] text-white shadow-md'
                                             : 'bg-slate-50 hover:bg-slate-100/50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 text-slate-500 dark:text-slate-400'
@@ -136,19 +137,20 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
                             </div>
                         </ScrollReveal>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
                             {noticias.data.map((noticia, idx) => (
                                 <ScrollReveal key={noticia.id} distance="translate-y-12" delay={idx * 80}>
                                     <Link 
                                         href={`/noticias/${noticia.slug}`}
                                         className="block h-full cursor-pointer group text-left"
                                     >
-                                        <article className="h-full bg-white dark:bg-slate-900 rounded-3xl border border-slate-100/60 dark:border-slate-800/60 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                                        <article className="h-full bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-100 dark:border-slate-800/60 overflow-hidden shadow-sm md:shadow-xs hover:shadow-xl md:hover:-translate-y-2 active:scale-[0.99] transition-all duration-300 flex flex-col justify-between">
                                             
                                             {/* Image Header with Badge Overlay */}
                                             <div className="aspect-video w-full overflow-hidden bg-slate-50 dark:bg-slate-950 relative shrink-0">
                                                 {noticia.imagen ? (
                                                     <img 
+                                                        loading="lazy"
                                                         src={mediaUrl(noticia.imagen)} 
                                                         alt={noticia.titulo} 
                                                         className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
@@ -172,15 +174,15 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
                                             </div>
 
                                             {/* Body */}
-                                            <div className="p-8 flex-grow flex flex-col justify-between text-left space-y-6">
-                                                <div className="space-y-3">
-                                                    <time className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest" dateTime={noticia.publicado_en}>
+                                            <div className="p-5 md:p-8 flex-grow flex flex-col justify-between text-left space-y-4 md:space-y-6">
+                                                <div className="space-y-2 md:space-y-3">
+                                                    <time className="text-[11px] md:text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest" dateTime={noticia.publicado_en}>
                                                         {formatDate(noticia.publicado_en)}
                                                     </time>
-                                                    <h3 className="font-extrabold text-[20px] text-[#08111F] dark:text-slate-200 leading-snug group-hover:text-[#800A15] dark:group-hover:text-rose-400 transition-colors duration-200">
+                                                    <h3 className="font-extrabold text-[18px] md:text-[20px] text-[#08111F] dark:text-slate-200 leading-snug group-hover:text-[#800A15] dark:group-hover:text-rose-400 transition-colors duration-200">
                                                         {noticia.titulo}
                                                     </h3>
-                                                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                                                    <p className="text-[13px] md:text-xs font-medium md:font-semibold text-slate-500 dark:text-slate-400 line-clamp-3 leading-relaxed">
                                                         {noticia.resumen}
                                                     </p>
                                                 </div>
@@ -217,7 +219,7 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
                                             key={i}
                                             href={link.url}
                                             dangerouslySetInnerHTML={{ __html: link.label }}
-                                            className={`px-4.5 py-2.5 border rounded-2xl text-xs font-bold transition-all duration-300 select-none cursor-pointer ${
+                                            className={`px-4.5 py-3 md:py-2.5 border rounded-2xl text-xs font-bold transition-all duration-300 select-none cursor-pointer ${
                                                 isActive
                                                     ? 'bg-[#001659] text-white border-[#001659]'
                                                     : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:bg-slate-50 hover:text-[#08111F] dark:hover:bg-slate-850'
@@ -238,7 +240,7 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
 
                     {/* 3. MJS PROMO BANNER (Wide premium card at bottom) */}
                     <ScrollReveal distance="translate-y-12">
-                        <div className="relative overflow-hidden rounded-[32px] bg-[#08111F] border border-white/10 text-left shadow-lg group p-8 md:p-12 mt-20 select-none max-w-[1240px] mx-auto">
+                        <div className="relative overflow-hidden rounded-[32px] bg-[#08111F] border border-white/10 text-left shadow-lg group p-6 md:p-12 mt-10 md:mt-20 select-none max-w-[1240px] mx-auto">
                             <div className="absolute -top-12 -right-12 w-64 h-64 bg-[#800A15]/10 rounded-full blur-[60px] group-hover:bg-[#800A15]/20 transition-colors duration-500"></div>
                             <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-[#001659]/10 rounded-full blur-[60px]"></div>
 
@@ -255,7 +257,7 @@ export default function NoticiasIndex({ noticias, categoriaActual }) {
                                     </p>
                                 </div>
                                 <div className="col-span-full lg:col-span-4 lg:text-right">
-                                    <Link href="/mjs" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#08111F] hover:bg-[#800A15] hover:text-white font-black text-xs tracking-wider uppercase rounded-full shadow-md transition-all duration-300 font-sans cursor-pointer">
+                                    <Link href="/mjs" className="flex sm:inline-flex justify-center items-center gap-2 px-7 py-3.5 bg-white text-[#08111F] hover:bg-[#800A15] hover:text-white font-black text-xs tracking-wider uppercase rounded-full shadow-md transition-all duration-300 font-sans cursor-pointer">
                                         Conocer el MJS
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />

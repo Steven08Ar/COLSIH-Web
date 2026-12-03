@@ -14,43 +14,44 @@ use Illuminate\Support\Facades\Route;
 // Fast handler para Chrome Devtools y requests automáticas del navegador
 Route::get('/.well-known/{any}', fn() => response()->noContent())->where('any', '.*');
 
-// Proxy de imágenes 360° redimensionadas para compatibilidad con iOS (límite WebGL 4096px)
+// Proxy de imágenes 360° reducidas a 4096px (límite de textura WebGL en móviles). Requiere la extensión GD de PHP.
 Route::get('/tour360-proxy/{filename}', function (string $filename) {
-    $r2Url = 'https://media.colsih.edu.co/recorrido_360/' . rawurlencode($filename);
+    $url = 'https://media.colsih.edu.co/recorrido_360/' . rawurlencode($filename);
 
-    $cacheKey = 'tour360_ios_' . md5($filename);
-    $cached = cache()->get($cacheKey);
+    // Solo se sirven las imágenes que usa el recorrido
+    $permitidas = collect(\App\Support\Contenido::tour('colsih')['scenes'] ?? [])
+        ->map(fn ($escena) => rawurldecode(basename($escena['imagen_path'])));
+    abort_unless($permitidas->contains($filename), 404);
 
-    if (!$cached) {
+    $archivo = storage_path('app/tour360/' . md5($filename) . '.jpg');
+
+    if (! is_file($archivo)) {
         try {
-            $response = \Illuminate\Support\Facades\Http::timeout(15)->get($r2Url);
-            if (!$response->successful()) abort(404);
-            $imageData = $response->body();
-
-            // Redimensionar a máximo 4096px de ancho (límite de textura WebGL en iOS)
-            $manager = new \Intervention\Image\ImageManager(
-                new \Intervention\Image\Drivers\Gd\Driver()
-            );
-            $img = $manager->read($imageData);
-            if ($img->width() > 4096) {
-                $img->scaleDown(width: 4096);
+            if (! extension_loaded('gd')) {
+                throw new \RuntimeException('La extensión GD de PHP no está instalada.');
             }
-            $cached = $img->toJpeg(88)->toString();
-            cache()->put($cacheKey, $cached, now()->addHours(24));
+
+            ini_set('memory_limit', '512M');
+            $original = \Illuminate\Support\Facades\Http::timeout(30)->get($url)->throw()->body();
+
+            $imagen = (new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver()))->read($original);
+            $imagen->scaleDown(width: 4096);
+
+            \Illuminate\Support\Facades\File::ensureDirectoryExists(dirname($archivo));
+            file_put_contents($archivo, $imagen->toJpeg(82)->toString(), LOCK_EX);
         } catch (\Throwable $e) {
-            // Si falla el resize, devolver imagen original
-            $response = \Illuminate\Support\Facades\Http::timeout(15)->get($r2Url);
-            if (!$response->successful()) abort(404);
-            $cached = $response->body();
+            \Illuminate\Support\Facades\Log::error("tour360-proxy: no se pudo reducir {$filename}: {$e->getMessage()}");
+
+            // Respaldo: la imagen original, sin guardarla ni dejarla en caché del navegador
+            $respuesta = \Illuminate\Support\Facades\Http::timeout(30)->get($url);
+            abort_unless($respuesta->successful(), 404);
+
+            return response($respuesta->body(), 200, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'no-store']);
         }
     }
 
-    return response($cached, 200, [
-        'Content-Type'  => 'image/jpeg',
-        'Cache-Control' => 'public, max-age=86400',
-        'Access-Control-Allow-Origin' => '*',
-    ]);
-})->where('filename', '.+');
+    return response()->file($archivo, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=86400']);
+})->where('filename', '[^/]+');
 
 // Home
 Route::get('/', HomeController::class)->name('home');

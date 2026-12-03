@@ -156,6 +156,8 @@ export default function TourViewer({
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [isAutoRotating, setIsAutoRotating] = useState(false);
     const [loadError, setLoadError] = useState(null);
+    const [reloadKey, setReloadKey] = useState(0);
+    const [aviso, setAviso] = useState(null);
     const [selectedInfoHotspot, setSelectedInfoHotspot] = useState(null);
     // Brújula: ref directo al DOM para actualizar sin re-render de React a cada frame
     const compassNeedleRef = useRef(null);
@@ -333,7 +335,7 @@ export default function TourViewer({
             if (autoRotateRef.current) { clearInterval(autoRotateRef.current); autoRotateRef.current = null; }
             if (viewerRef.current) { try { viewerRef.current.destroy(); } catch (_) {} viewerRef.current = null; }
         };
-    }, [scenes]);
+    }, [scenes, reloadKey]);
 
     // Sincronizar escena activa si se cambia desde el exterior
     useEffect(() => {
@@ -390,23 +392,54 @@ export default function TourViewer({
         }
     };
 
+    // Se amplía la página completa para que todos los botones sigan visibles
     const toggleFullscreen = () => {
-        if (!containerRef.current) return;
-        if (!document.fullscreenElement) {
-            containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
+        const raiz = document.documentElement;
+        const activo = document.fullscreenElement || document.webkitFullscreenElement;
+        const pedir = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+        const salir = document.exitFullscreen || document.webkitExitFullscreen;
+
+        if (activo) {
+            salir?.call(document);
+        } else if (pedir) {
+            Promise.resolve(pedir.call(raiz)).catch(() => setAviso('Tu navegador no permitió la pantalla completa.'));
         } else {
-            document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
+            setAviso('En iPhone: usa “Compartir → Añadir a inicio” o gira el teléfono para ver más grande.');
         }
     };
 
+    useEffect(() => {
+        const sincronizar = () => {
+            setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement));
+        };
+        document.addEventListener('fullscreenchange', sincronizar);
+        document.addEventListener('webkitfullscreenchange', sincronizar);
+        return () => {
+            document.removeEventListener('fullscreenchange', sincronizar);
+            document.removeEventListener('webkitfullscreenchange', sincronizar);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!aviso) return;
+        const t = setTimeout(() => setAviso(null), 5000);
+        return () => clearTimeout(t);
+    }, [aviso]);
+
     return (
-        <div className={`relative w-full h-full min-h-[450px] bg-slate-950 overflow-hidden select-none group ${className}`}>
+        <div className={`relative w-full h-full bg-slate-950 overflow-hidden select-none group ${className}`}>
 
             {/* Ocultar loader y overlay nativos de PSV — solo usamos el nuestro */}
             <style>{`.psv-loader,.psv-overlay{display:none!important}`}</style>
 
             {/* Contenedor Photo Sphere Viewer */}
-            <div ref={containerRef} className="w-full h-full min-h-[450px]" />
+            <div ref={containerRef} className="absolute inset-0" />
+
+            {aviso && (
+                <div role="status" className="absolute left-1/2 -translate-x-1/2 top-20 z-40 w-[min(92%,360px)] rounded-2xl bg-slate-900/95 text-white text-xs font-semibold text-center px-4 py-3 shadow-2xl">
+                    {aviso}
+                </div>
+            )}
 
             {/* Cargador Google Maps Style */}
             {isLoading && (
@@ -432,7 +465,7 @@ export default function TourViewer({
                     <h4 className="text-base font-bold text-white mb-1">No se pudo cargar el espacio</h4>
                     <p className="text-xs text-slate-400 max-w-sm mb-4">{loadError}</p>
                     <button
-                        onClick={() => { setIsLoading(true); setLoadError(null); }}
+                        onClick={() => setReloadKey((k) => k + 1)}
                         className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-2 cursor-pointer"
                     >
                         <RefreshCw className="w-4 h-4" />
@@ -446,7 +479,7 @@ export default function TourViewer({
                 {/* Brújula dinámica interactiva orientada al Norte */}
                 <button
                     onClick={handleResetNorth}
-                    className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer active:scale-95 group"
+                    className="w-11 h-11 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer active:scale-95 group"
                     title="Orientar al Norte / Reestablecer encuadre inicial"
                 >
                     <div
@@ -466,17 +499,17 @@ export default function TourViewer({
                 <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xl border border-slate-200/80 dark:border-slate-800 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col">
                     <button
                         onClick={handleZoomIn}
-                        className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer border-b border-slate-200/80 dark:border-slate-800 active:scale-95"
+                        className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer border-b border-slate-200/80 dark:border-slate-800 active:scale-95"
                         title="Acercar (+)"
                     >
-                        <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                        <Plus className="w-[18px] h-[18px] sm:w-4 sm:h-4 stroke-[2.5]" />
                     </button>
                     <button
                         onClick={handleZoomOut}
-                        className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer active:scale-95"
+                        className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer active:scale-95"
                         title="Alejar (-)"
                     >
-                        <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                        <Minus className="w-[18px] h-[18px] sm:w-4 sm:h-4 stroke-[2.5]" />
                     </button>
                 </div>
 
@@ -484,28 +517,28 @@ export default function TourViewer({
                 <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xl border border-slate-200/80 dark:border-slate-800 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col">
                     <button
                         onClick={toggleAutoRotate}
-                        className={`w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center transition cursor-pointer active:scale-95 border-b border-slate-200/80 dark:border-slate-800 ${
+                        className={`w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center transition cursor-pointer active:scale-95 border-b border-slate-200/80 dark:border-slate-800 ${
                             isAutoRotating
                                 ? 'bg-blue-600 text-white'
                                 : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                         title={isAutoRotating ? 'Detener rotación automática' : 'Giro automático 360°'}
                     >
-                        <RotateCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2] ${isAutoRotating ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
+                        <RotateCw className={`w-[18px] h-[18px] sm:w-4 sm:h-4 stroke-[2.2] ${isAutoRotating ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
                     </button>
                     <button
                         onClick={toggleFullscreen}
-                        className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer active:scale-95"
+                        className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer active:scale-95"
                         title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
                     >
-                        {isFullscreen ? <Minimize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2]" /> : <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2]" />}
+                        {isFullscreen ? <Minimize2 className="w-[18px] h-[18px] sm:w-4 sm:h-4 stroke-[2.2]" /> : <Maximize2 className="w-[18px] h-[18px] sm:w-4 sm:h-4 stroke-[2.2]" />}
                     </button>
                 </div>
             </div>
 
             {/* Tarjeta de Información Estilo Google Maps Place Sheet */}
             {selectedInfoHotspot && (
-                <div className="absolute top-4 sm:top-6 right-4 sm:right-6 z-40 max-w-sm w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-2xl p-5 sm:p-6 text-slate-900 dark:text-white transition-all animate-fadeIn">
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-auto sm:left-auto sm:top-6 sm:right-6 z-40 sm:max-w-sm sm:w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-2xl p-5 sm:p-6 text-slate-900 dark:text-white transition-all animate-fadeIn">
                     <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                         <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-2xl bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30 flex items-center justify-center font-extrabold text-sm shrink-0">

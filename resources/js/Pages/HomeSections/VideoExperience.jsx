@@ -1,16 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import TourViewer from '@/Components/Tour360/TourViewer';
+import { router } from '@inertiajs/react';
 import ScrollReveal from './ScrollReveal';
 import { Compass, X, Play } from 'lucide-react';
 
-export default function VideoExperience({ scenes = [], tour = null }) {
+export default function VideoExperience({ tour = null }) {
     const bgRef = useRef(null);
     const [tour360Open, setTour360Open] = useState(false);
-
-    const activeScenes = Array.isArray(scenes) && scenes.length > 0 ? scenes : [];
-    const initialScene = activeScenes.find(s => s.es_escena_inicial) || activeScenes[0] || null;
-    const [activeSceneSlug, setActiveSceneSlug] = useState(initialScene?.slug ?? null);
 
     const enConstruccion = Boolean(tour?.en_construccion);
 
@@ -68,7 +64,7 @@ export default function VideoExperience({ scenes = [], tour = null }) {
 
                 <ScrollReveal distance="translate-y-8" delay={150} className="mb-10 flex justify-center">
                     <button
-                        onClick={() => setTour360Open(true)}
+                        onClick={() => (enConstruccion ? setTour360Open(true) : router.visit('/recorrido-virtual'))}
                         className="group relative w-20 h-20 md:w-24 md:h-24 rounded-full bg-blue-600/90 hover:bg-blue-600 text-white flex items-center justify-center transition-all duration-300 shadow-[0_0_50px_rgba(37,99,235,0.5)] hover:shadow-[0_0_70px_rgba(37,99,235,0.8)] hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-md border border-white/20"
                         aria-label="Abrir Recorrido Virtual 360"
                     >
@@ -87,9 +83,8 @@ export default function VideoExperience({ scenes = [], tour = null }) {
                 </ScrollReveal>
             </div>
 
-            {/* FULLSCREEN 360° INTERACTIVE LIGHTBOX PORTAL */}
+            {/* Aviso cuando el recorrido está en construcción */}
             {tour360Open && createPortal(
-                enConstruccion ? (
                     <div className="fixed inset-0 z-[999999] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
                         <div className="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-2xl overflow-hidden font-sans">
                             {/* Background Glow */}
@@ -130,31 +125,7 @@ export default function VideoExperience({ scenes = [], tour = null }) {
                                 </button>
                             </div>
                         </div>
-                    </div>
-                ) : (
-                    <div className="fixed inset-0 z-[999999] bg-slate-950 flex flex-col overflow-hidden animate-fadeIn">
-                        <div className="absolute top-6 right-6 z-[999999] flex items-center gap-3">
-                            <button
-                                onClick={() => setTour360Open(false)}
-                                className="bg-rose-600 hover:bg-rose-700 text-white text-xs font-black px-5 py-3 rounded-2xl shadow-[0_10px_30px_rgba(225,29,72,0.6)] backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer border border-rose-400/40"
-                                aria-label="Cerrar Recorrido Virtual 360"
-                            >
-                                <X className="w-5 h-5 stroke-[3]" />
-                                <span>Salir del Recorrido 360°</span>
-                            </button>
-                        </div>
-
-                        <div className="w-full h-full flex-1 relative">
-                            <TourViewer
-                                scenes={activeScenes}
-                                initialSceneSlug={initialScene?.slug}
-                                activeSceneSlug={activeSceneSlug}
-                                onSceneChange={(slug) => setActiveSceneSlug(slug)}
-                                className="rounded-none border-none shadow-none min-h-screen"
-                            />
-                        </div>
-                    </div>
-                ),
+                    </div>,
                 document.body
             )}
         </section>

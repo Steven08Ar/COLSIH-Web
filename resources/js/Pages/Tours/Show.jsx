@@ -261,14 +261,14 @@ export default function Show({ tour = null, is_preview = false }) {
         <>
             <Head title={`Recorrido Virtual 360° | ${activeScene?.nombre || 'COLSIH'}`} />
 
-            <div className="relative w-screen h-screen bg-slate-950 flex flex-col overflow-hidden font-sans select-none">
+            <div className="relative w-full h-screen h-[100dvh] bg-slate-950 flex flex-col overflow-hidden font-sans select-none">
                 
                 {/* ── TARJETA FLOTANTE SUPERIOR IZQUIERDA (Estilo Google Maps Place Header) ── */}
                 <header className="absolute top-3 sm:top-6 left-3 sm:left-6 z-30 flex items-start gap-2 sm:gap-2.5 pointer-events-auto max-w-[calc(100vw-24px)]">
                     <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-xl sm:rounded-2xl shadow-xl p-1.5 sm:p-3 flex items-center gap-2 sm:gap-3 transition-all">
                         <Link
                             href="/"
-                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition cursor-pointer shrink-0"
+                            className="w-9 h-9 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition cursor-pointer shrink-0"
                             title="Volver al Portal Institucional"
                         >
                             <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
@@ -278,7 +278,7 @@ export default function Show({ tour = null, is_preview = false }) {
                             <img src="/marca/logo-colsih.svg" alt="COLSIH" className="h-6 sm:h-7 w-auto object-contain shrink-0 hidden sm:block" />
                             <div className="flex flex-col min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                    <h1 className="text-slate-900 dark:text-white font-extrabold text-[11px] sm:text-sm leading-tight truncate max-w-[100px] sm:max-w-[240px]">
+                                    <h1 className="text-slate-900 dark:text-white font-extrabold text-[11px] sm:text-sm leading-tight truncate max-w-[calc(100vw-210px)] sm:max-w-[240px]">
                                         {activeScene?.nombre || 'Espacio 360°'}
                                     </h1>
                                     {is_preview && (
@@ -297,7 +297,7 @@ export default function Show({ tour = null, is_preview = false }) {
                     {/* Botón Explorar Espacios estilo Google Maps Chip */}
                     <button
                         onClick={() => setShowSceneTray(!showSceneTray)}
-                        className={`h-9 sm:h-12 px-2.5 sm:px-4 rounded-xl sm:rounded-2xl border shadow-xl flex items-center gap-1.5 sm:gap-2 font-bold text-xs transition cursor-pointer backdrop-blur-md shrink-0 ${
+                        className={`h-12 px-2.5 sm:px-4 rounded-xl sm:rounded-2xl border shadow-xl flex items-center gap-1.5 sm:gap-2 font-bold text-xs transition cursor-pointer backdrop-blur-md shrink-0 ${
                             showSceneTray
                                 ? 'bg-[#1a73e8] border-blue-500 text-white shadow-blue-600/30'
                                 : 'bg-white/95 dark:bg-slate-900/95 border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -305,7 +305,7 @@ export default function Show({ tour = null, is_preview = false }) {
                         title="Explorar galería de espacios"
                     >
                         <Grid className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-inherit" />
-                        <span className="hidden sm:inline">Lugares</span>
+                        <span>Lugares</span>
                         <span className={`text-[10px] px-1 sm:px-1.5 py-0.5 rounded-full font-black ${
                             showSceneTray
                                 ? 'bg-white/20 text-white'
@@ -317,13 +317,13 @@ export default function Show({ tour = null, is_preview = false }) {
                 </header>
 
                 {/* ── VISOR 360 PHOTO SPHERE VIEWER ── */}
-                <main className="relative flex-1 w-full h-full">
+                <main className="relative flex-1 w-full min-h-0">
                     <TourViewer
                         scenes={rawScenes}
                         initialSceneSlug={initialSlug}
                         activeSceneSlug={activeSceneSlug}
                         onSceneChange={handleSceneChange}
-                        className="rounded-none border-none shadow-none min-h-screen"
+                        className="rounded-none border-none shadow-none"
                     />
                 </main>
 
@@ -343,16 +343,17 @@ export default function Show({ tour = null, is_preview = false }) {
 
                 {/* ── BANDEJA INFERIOR DE LUGARES ESTILO GOOGLE MAPS STREET VIEW ── */}
                 {showSceneTray && (
-                    <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-20 sm:right-24 z-30 pointer-events-auto max-w-5xl animate-fadeIn">
-                        <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 rounded-3xl p-3 sm:p-4 shadow-2xl flex flex-col gap-2.5">
+                    <div className="absolute bottom-3 sm:bottom-6 left-2 sm:left-6 right-[62px] sm:right-24 z-30 pointer-events-auto max-w-5xl animate-fadeIn">
+                        <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 shadow-2xl flex flex-col gap-2 sm:gap-2.5">
                             {/* Cabecera de la bandeja */}
-                            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800 px-1">
+                            <div className="flex items-center justify-between gap-1 pb-2 border-b border-slate-100 dark:border-slate-800 px-1">
                                 <div className="flex items-center gap-2">
                                     <Compass className="w-4 h-4 text-[#1a73e8]" />
                                     <span className="text-xs font-extrabold text-slate-800 dark:text-white uppercase tracking-wider">
-                                        Espacios de la Institución
+                                        <span className="sm:hidden">Lugares</span>
+                                        <span className="hidden sm:inline">Espacios de la Institución</span>
                                     </span>
-                                    <span className="text-[10px] text-slate-400 font-bold">
+                                    <span className="hidden sm:inline text-[10px] text-slate-400 font-bold">
                                         ({rawScenes.length} ubicaciones 360°)
                                     </span>
                                 </div>
@@ -379,7 +380,7 @@ export default function Show({ tour = null, is_preview = false }) {
                                         className="flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                                     >
                                         <ChevronDown className="w-3.5 h-3.5" />
-                                        <span>Ocultar</span>
+                                        <span className="hidden sm:inline">Ocultar</span>
                                     </button>
                                 </div>
                             </div>
@@ -395,8 +396,11 @@ export default function Show({ tour = null, is_preview = false }) {
                                     return (
                                         <div
                                             key={scene.slug || idx}
-                                            onClick={() => handleSceneChange(scene.slug)}
-                                            className={`group flex flex-col w-36 sm:w-44 shrink-0 rounded-2xl overflow-hidden border transition-all cursor-pointer select-none ${
+                                            onClick={() => {
+                                                handleSceneChange(scene.slug);
+                                                if (window.matchMedia('(max-width: 639px)').matches) setShowSceneTray(false);
+                                            }}
+                                            className={`group flex flex-col w-32 sm:w-44 shrink-0 rounded-2xl overflow-hidden border transition-all cursor-pointer select-none ${
                                                 isActive
                                                     ? 'border-[#1a73e8] ring-2 ring-[#1a73e8]/50 shadow-md scale-[1.02] bg-blue-50/50 dark:bg-blue-950/30'
                                                     : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50 dark:bg-slate-900/60'

@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\EquipoMember;
-use App\Models\Noticia;
+use App\Support\Contenido;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -16,11 +15,10 @@ class OfertaAcademicaController extends Controller
 
     public function preescolar(): Response
     {
-        $noticias = Noticia::where('activo', true)
-            ->where('categoria', 'preescolar')
-            ->latest('publicado_en')
-            ->take(6)
-            ->get(['id', 'titulo', 'slug', 'resumen', 'imagen', 'categoria', 'publicado_en']);
+        $noticias = Contenido::solo(
+            Contenido::noticiasActivas()->where('categoria', 'preescolar')->take(6),
+            ['id', 'titulo', 'slug', 'resumen', 'imagen', 'categoria', 'publicado_en']
+        );
 
         $nombresPreescolar = [
             'Daniela Villamizar Villamizar',
@@ -29,11 +27,12 @@ class OfertaAcademicaController extends Controller
             'Diana Soidé Villamizar Bautista',
         ];
 
-        $docentesPreescolar = EquipoMember::where('activo', true)
-            ->whereIn('nombre', $nombresPreescolar)
-            ->get(['id', 'nombre', 'cargo', 'foto', 'foto_posicion', 'foto_posicion_x', 'foto_posicion_y', 'foto_zoom'])
-            ->sortBy(fn($m) => array_search($m->nombre, $nombresPreescolar))
-            ->values();
+        $docentesPreescolar = Contenido::solo(
+            Contenido::equipo()
+                ->whereIn('nombre', $nombresPreescolar)
+                ->sortBy(fn ($m) => array_search($m['nombre'], $nombresPreescolar)),
+            ['id', 'nombre', 'cargo', 'foto', 'foto_posicion', 'foto_posicion_x', 'foto_posicion_y', 'foto_zoom']
+        );
 
         return Inertia::render('OfertaAcademica/Preescolar', [
             'noticias'           => $noticias,

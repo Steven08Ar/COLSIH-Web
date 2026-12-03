@@ -2,10 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Noticia;
-use App\Models\PreguntaFrecuente;
-use App\Models\Testimonio;
-use App\Models\Tour;
+use App\Support\Contenido;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -13,33 +10,20 @@ class HomeController extends Controller
 {
     public function __invoke(): Response
     {
-        $tour = Tour::firstOrCreate(
-            ['slug' => 'colsih'],
-            ['nombre' => 'Recorrido Virtual 360° COLSIH', 'activo' => true]
-        );
-
-        $tour->load(['scenes' => function ($q) {
-            $q->orderBy('orden')->with('hotspots');
-        }]);
-
-        $scenes = $tour->scenes;
-
-        $testimonios = Testimonio::activos()->get(['id', 'nombre', 'cargo', 'texto', 'imagen', 'foto_posicion', 'video_url', 'video_activo']);
-        
-        // Incrementar contador de visualizaciones de testimonios mostrados
-        if ($testimonios->isNotEmpty()) {
-            Testimonio::whereIn('id', $testimonios->pluck('id'))->increment('vistas');
-        }
+        $tour = Contenido::tour('colsih');
 
         return Inertia::render('Home', [
             'tour'        => $tour,
-            'scenes'      => $scenes,
-            'noticias'    => Noticia::publicadas()
-                                ->latest('publicado_en')
-                                ->limit(3)
-                                ->get(['id', 'titulo', 'slug', 'resumen', 'imagen', 'publicado_en', 'categoria']),
-            'testimonios' => $testimonios,
-            'preguntas'   => PreguntaFrecuente::activas()->get(['id', 'pregunta', 'respuesta']),
+            'scenes'      => $tour['scenes'] ?? [],
+            'noticias'    => Contenido::solo(
+                Contenido::noticiasPublicadas()->take(3),
+                ['id', 'titulo', 'slug', 'resumen', 'imagen', 'publicado_en', 'categoria']
+            ),
+            'testimonios' => Contenido::solo(
+                Contenido::testimonios(),
+                ['id', 'nombre', 'cargo', 'texto', 'imagen', 'foto_posicion', 'video_url', 'video_activo']
+            ),
+            'preguntas'   => Contenido::solo(Contenido::preguntas(), ['id', 'pregunta', 'respuesta']),
         ]);
     }
 }

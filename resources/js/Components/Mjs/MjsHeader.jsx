@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
-import { Sparkles, ArrowLeft, Menu, X, User, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 
 export default function MjsHeader() {
     const [scrolled, setScrolled] = useState(false);
@@ -81,7 +81,7 @@ export default function MjsHeader() {
                     </button>
                 </nav>
 
-                {/* 3. Right Side: Logo Institucional + Botón Iniciar Sesión (En toda la derecha) */}
+                {/* 3. Right Side: Logo Institucional */}
                 <div className="flex items-center gap-3 sm:gap-4">
                     {/* Logo Institucional del Colegio (Limpio y sin encerrar) */}
                     <Link
@@ -95,16 +95,6 @@ export default function MjsHeader() {
                             alt="Logo Institucional COLSIH" 
                             className="h-11 sm:h-13 md:h-16 w-auto object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]"
                         />
-                    </Link>
-
-                    {/* Botón Icono de Usuario para Iniciar Sesión (En toda la derecha) */}
-                    <Link
-                        href="/mjs/login"
-                        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:text-white transition-all duration-300 shadow-lg hover:scale-105 group"
-                        title="Iniciar Sesión MJS"
-                        aria-label="Iniciar Sesión MJS"
-                    >
-                        <User className="w-5 h-5 text-white/90 group-hover:text-white transition-colors" />
                     </Link>
 
                     {/* Botón Mobile Menu */}
@@ -156,13 +146,6 @@ export default function MjsHeader() {
                         >
                             Información de Encuentros →
                         </button>
-                        <Link
-                            href="/mjs/login"
-                            className="w-full py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold text-center flex items-center justify-center gap-2"
-                        >
-                            <User className="w-3.5 h-3.5" />
-                            Iniciar Sesión MJS
-                        </Link>
                         <Link
                             href="/"
                             className="w-full py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 text-white/80 text-xs font-semibold text-center flex items-center justify-center gap-2"

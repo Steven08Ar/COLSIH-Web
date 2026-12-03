@@ -41,7 +41,7 @@ Proporciona una experiencia de usuario (UX/UI) fluida, ultra-rápida y adaptable
 
 | Categoría | Tecnología | Descripción |
 | :--- | :--- | :--- |
-| **Backend** | ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white) | Framework robusto PHP en su versión 11 |
+| **Backend** | ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white) | Framework PHP en su versión 12 |
 | **Frontend** | ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black) | Biblioteca de interfaz de usuario reactiva |
 | **Monolito Moderno** | ![Inertia.js](https://img.shields.io/badge/Inertia.js-9553E9?style=for-the-badge&logo=inertia&logoColor=white) | Puente dinámico entre Laravel y React sin APIs intermedias |
 | **Estilos** | ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white) | Framework CSS utilitario para diseño responsivo |
@@ -87,8 +87,7 @@ Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local de desa
 ### 📋 Requisitos Previos
 * PHP >= 8.2
 * Composer >= 2.5
-* Node.js >= 18.0 & npm
-* Servidor MySQL o PostgreSQL
+* Node.js >= 22.12 y npm
 
 ### 🔧 Pasos de Ejecución
 
@@ -101,7 +100,7 @@ Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local de desa
 2. **Instalar dependencias de PHP y JavaScript**:
    ```bash
    composer install
-   npm install
+   npm ci
    ```
 
 3. **Configurar el archivo de entorno**:
@@ -110,12 +109,7 @@ Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local de desa
    php artisan key:generate
    ```
 
-4. **Ejecutar migraciones (si aplica)**:
-   ```bash
-   php artisan migrate
-   ```
-
-5. **Iniciar el servidor de desarrollo**:
+4. **Iniciar el servidor de desarrollo**:
    ```bash
    # En una terminal para el backend Laravel:
    php artisan serve
@@ -124,10 +118,12 @@ Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local de desa
    npm run dev
    ```
 
-6. **Compilación para Producción**:
+5. **Compilación para Producción**:
    ```bash
    npm run build
    ```
+
+El contenido del sitio se edita en el repositorio. Las sesiones y la caché usan archivos, y los formularios de contacto y suscripción envían sus correos mediante la configuración `MAIL_*`.
 
 ---
 

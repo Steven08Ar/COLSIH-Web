@@ -31,11 +31,9 @@ export default function Deportes({ noticias = [], torneoPartidos = [], deportesB
         return <Shield className="w-4 h-4 text-[#001659] shrink-0" />;
     };
 
-    // Calculate actual lists from admin DB ONLY (No fake data)
     const mainFeaturedNews = noticias.length > 0 ? noticias[0] : null;
     const sideNewsList = noticias.length > 1 ? noticias.slice(1, 4) : [];
 
-    // Active sports banners (Only if published by admin)
     const currentBanner = deportesBanners.length > 0 ? deportesBanners[sliderIndex % deportesBanners.length] : null;
 
     // Partidos para el Mapa de Eliminatorias (Inter-Clases)
@@ -240,7 +238,7 @@ export default function Deportes({ noticias = [], torneoPartidos = [], deportesB
                                     </div>
                                     <h3 className="text-lg font-black text-[#262626] uppercase font-sans">No hay noticias deportivas publicadas aún</h3>
                                     <p className="text-xs font-medium text-slate-500 max-w-md mx-auto font-['DM_Sans',sans-serif]">
-                                        Las publicaciones deportivas creadas por la administración aparecerán automáticamente en esta sección.
+                                        Aún no hay publicaciones deportivas.
                                     </p>
                                 </div>
                             ) : (

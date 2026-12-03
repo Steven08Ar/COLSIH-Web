@@ -521,7 +521,7 @@ export default function Preescolar({ noticias = [], docentesPreescolar = [] }) {
                 </section>
 
 
-                {/* 5. READ OUR BLOG - Solo aparece si el administrador ha creado publicaciones en la categoría Preescolar */}
+                {/* Publicaciones de preescolar */}
                 {noticias && noticias.length > 0 && (
                     <section className="py-20 md:py-32 bg-white">
                         <div className="max-w-[1440px] mx-auto px-6 md:px-12 space-y-16">
@@ -545,7 +545,6 @@ export default function Preescolar({ noticias = [], docentesPreescolar = [] }) {
                                 </Link>
                             </div>
 
-                            {/* Tarjetas de Blog Creadas por el Administrador */}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
                                 {noticias.map((blog, idx) => (
                                     <ScrollReveal key={blog.id || idx} distance="translate-y-8" delay={idx * 100}>

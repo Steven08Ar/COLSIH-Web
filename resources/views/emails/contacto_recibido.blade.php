@@ -22,7 +22,7 @@
         <!-- Alert strip -->
         <tr>
           <td style="background:#800A15;padding:10px 40px;">
-            <p style="margin:0;color:#ffffff;font-size:12px;font-weight:700;">📨 Asunto: {{ $mensaje->asunto }}</p>
+            <p style="margin:0;color:#ffffff;font-size:12px;font-weight:700;">📨 Asunto: {{ $mensaje['asunto'] }}</p>
           </td>
         </tr>
 
@@ -34,7 +34,7 @@
               <tr>
                 <td style="padding:16px;background:#f8fafc;border-radius:8px;border-left:4px solid #003C8F;margin-bottom:16px;">
                   <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Nombre</p>
-                  <p style="margin:0;font-size:15px;font-weight:600;color:#0f172a;">{{ $mensaje->nombre }}</p>
+                  <p style="margin:0;font-size:15px;font-weight:600;color:#0f172a;">{{ $mensaje['nombre'] }}</p>
                 </td>
               </tr>
             </table>
@@ -43,12 +43,12 @@
               <tr>
                 <td width="48%" style="padding:16px;background:#f8fafc;border-radius:8px;border-left:4px solid #003C8F;">
                   <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Correo</p>
-                  <p style="margin:0;font-size:14px;font-weight:600;color:#003C8F;">{{ $mensaje->email }}</p>
+                  <p style="margin:0;font-size:14px;font-weight:600;color:#003C8F;">{{ $mensaje['email'] }}</p>
                 </td>
                 <td width="4%"></td>
                 <td width="48%" style="padding:16px;background:#f8fafc;border-radius:8px;border-left:4px solid #64748b;">
                   <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Teléfono</p>
-                  <p style="margin:0;font-size:14px;font-weight:600;color:#0f172a;">{{ $mensaje->telefono ?: '—' }}</p>
+                  <p style="margin:0;font-size:14px;font-weight:600;color:#0f172a;">{{ $mensaje['telefono'] ?? '—' }}</p>
                 </td>
               </tr>
             </table>
@@ -57,13 +57,13 @@
               <tr>
                 <td style="padding:20px;background:#f8fafc;border-radius:8px;border-left:4px solid #800A15;">
                   <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Mensaje</p>
-                  <p style="margin:0;font-size:15px;color:#334155;line-height:1.7;white-space:pre-line;">{{ $mensaje->mensaje }}</p>
+                  <p style="margin:0;font-size:15px;color:#334155;line-height:1.7;white-space:pre-line;">{{ $mensaje['mensaje'] }}</p>
                 </td>
               </tr>
             </table>
 
             <p style="margin:28px 0 0;font-size:12px;color:#94a3b8;">
-              Puedes responder directamente a este correo — tu respuesta llegará a <strong>{{ $mensaje->email }}</strong>
+              Puedes responder directamente a este correo — tu respuesta llegará a <strong>{{ $mensaje['email'] }}</strong>
             </p>
 
           </td>

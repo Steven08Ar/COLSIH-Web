@@ -7,7 +7,6 @@ import { getYouTubeEmbedUrl, getYouTubeWatchUrl } from '@/utils/youtube';
 export default function Testimonials({ testimonios }) {
     if (!testimonios || testimonios.length === 0) return null;
 
-    // Cargar todos los testimonios activos configurados por el administrador
     const list = testimonios.map((t) => ({
         texto: t.texto,
         nombre: t.nombre,

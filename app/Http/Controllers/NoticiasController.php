@@ -2,33 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Noticia;
+use App\Support\Contenido;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class NoticiasController extends Controller
 {
+    private const POR_PAGINA = 9;
+
     public function index(Request $request): Response
     {
         $categoria = $request->get('categoria');
         $seccion   = $request->get('seccion');
+        $deportes  = $categoria === 'deportes' || $seccion === 'deportes';
 
-        $noticias = Noticia::publicadas()
-            ->when($categoria === 'deportes' || $seccion === 'deportes', function ($q) {
-                $q->where(function ($sub) {
-                    $sub->where('es_deporte', true)
-                        ->orWhere('seccion', 'deportes');
-                });
-            })
-            ->when($categoria && $categoria !== 'deportes', function ($q) use ($categoria) {
-                $q->where('categoria', $categoria);
-            })
-            ->when($seccion && $seccion !== 'deportes', function ($q) use ($seccion) {
-                $q->where('seccion', $seccion);
-            })
-            ->latest('publicado_en')
-            ->paginate(9, ['id', 'titulo', 'slug', 'resumen', 'imagen', 'publicado_en', 'categoria', 'seccion', 'es_deporte']);
+        $filtradas = Contenido::noticiasPublicadas()
+            ->when($deportes, fn ($c) => $c->filter(fn ($n) => $n['es_deporte'] || $n['seccion'] === 'deportes'))
+            ->when($categoria && $categoria !== 'deportes', fn ($c) => $c->where('categoria', $categoria))
+            ->when($seccion && $seccion !== 'deportes', fn ($c) => $c->where('seccion', $seccion));
+
+        $pagina = LengthAwarePaginator::resolveCurrentPage();
+
+        $noticias = new LengthAwarePaginator(
+            Contenido::solo(
+                $filtradas->forPage($pagina, self::POR_PAGINA),
+                ['id', 'titulo', 'slug', 'resumen', 'imagen', 'publicado_en', 'categoria', 'seccion', 'es_deporte']
+            ),
+            $filtradas->count(),
+            self::POR_PAGINA,
+            $pagina,
+            ['path' => LengthAwarePaginator::resolveCurrentPath()]
+        );
 
         return Inertia::render('Noticias/Index', [
             'noticias'          => $noticias,
@@ -37,23 +43,20 @@ class NoticiasController extends Controller
         ]);
     }
 
-    public function show(Noticia $noticia): Response
+    public function show(string $noticia): Response
     {
-        abort_unless($noticia->activo, 404);
+        $actual = Contenido::noticiasActivas()->firstWhere('slug', $noticia);
 
-        $noticia->increment('vistas');
+        abort_unless($actual, 404);
 
-        $relacionadas = Noticia::publicadas()
-            ->where('id', '!=', $noticia->id)
-            ->where('categoria', $noticia->categoria)
-            ->latest('publicado_en')
-            ->limit(3)
-            ->get(['id', 'titulo', 'slug', 'resumen', 'imagen', 'publicado_en']);
+        $relacionadas = Contenido::noticiasPublicadas()
+            ->where('id', '!=', $actual['id'])
+            ->where('categoria', $actual['categoria'])
+            ->take(3);
 
         return Inertia::render('Noticias/Show', [
-            'noticia'     => $noticia,
-            'relacionadas' => $relacionadas,
+            'noticia'      => $actual,
+            'relacionadas' => Contenido::solo($relacionadas, ['id', 'titulo', 'slug', 'resumen', 'imagen', 'publicado_en']),
         ]);
     }
 }
-

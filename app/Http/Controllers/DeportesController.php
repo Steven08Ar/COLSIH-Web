@@ -2,10 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Admin\DeportesAdminController;
-use App\Models\DeporteCarrusel;
-use App\Models\Noticia;
-use App\Models\TorneoPartido;
+use App\Support\Contenido;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -13,27 +10,18 @@ class DeportesController extends Controller
 {
     public function index(): Response
     {
-        DeportesAdminController::seedDefaultMatchesIfNeeded();
-
-        $noticiasDeportivas = Noticia::publicadas()
-            ->where(function ($q) {
-                $q->where('es_deporte', true)
-                  ->orWhere('seccion', 'deportes');
-            })
-            ->latest()
-            ->get(['id', 'titulo', 'slug', 'resumen', 'imagen', 'categoria', 'seccion', 'publicado_en']);
-
-        $configMatch = TorneoPartido::where('fase', 'config')->first();
-        $cuadrangularesBloqueado = $configMatch ? ($configMatch->estado === 'bloqueado') : false;
-
-        $torneoPartidos = TorneoPartido::where('fase', '!=', 'config')->orderBy('id')->get();
-        $deportesBanners = DeporteCarrusel::where('activo', true)->orderBy('orden')->get();
+        $noticiasDeportivas = Contenido::noticiasPublicadas()
+            ->filter(fn ($n) => $n['es_deporte'] || $n['seccion'] === 'deportes')
+            ->sortByDesc('created_at');
 
         return Inertia::render('Deportes', [
-            'noticias'                => $noticiasDeportivas,
-            'torneoPartidos'          => $torneoPartidos,
-            'deportesBanners'         => $deportesBanners,
-            'cuadrangularesBloqueado' => $cuadrangularesBloqueado,
+            'noticias'                => Contenido::solo(
+                $noticiasDeportivas,
+                ['id', 'titulo', 'slug', 'resumen', 'imagen', 'categoria', 'seccion', 'publicado_en']
+            ),
+            'torneoPartidos'          => Contenido::torneoPartidos(),
+            'deportesBanners'         => Contenido::deportesBanners(),
+            'cuadrangularesBloqueado' => Contenido::cuadrangularesBloqueados(),
         ]);
     }
 }

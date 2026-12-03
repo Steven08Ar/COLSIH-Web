@@ -6,13 +6,11 @@
         "slug": "entrada",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/1.entrada.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "85.9100",
-        "pitch_inicial": "1.9000",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 1,
-        "orden": 1,
-        "created_at": "2026-08-15 17:00:56",
-        "updated_at": "2026-09-15 15:31:48"
+        "yaw_inicial": 85.91,
+        "pitch_inicial": 1.9,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": true,
+        "orden": 1
     },
     {
         "id": 41,
@@ -21,13 +19,11 @@
         "slug": "lobby",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/2.lobby.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "99.8600",
-        "pitch_inicial": "-6.3100",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 2,
-        "created_at": "2026-08-15 17:01:01",
-        "updated_at": "2026-09-15 21:38:39"
+        "yaw_inicial": 99.86,
+        "pitch_inicial": -6.31,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 2
     },
     {
         "id": 42,
@@ -36,13 +32,11 @@
         "slug": "lobby-bajo",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/3.lobby_bajo.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "303.8400",
-        "pitch_inicial": "-5.4200",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 3,
-        "created_at": "2026-08-15 17:01:06",
-        "updated_at": "2026-09-16 03:49:50"
+        "yaw_inicial": 303.84,
+        "pitch_inicial": -5.42,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 3
     },
     {
         "id": 43,
@@ -51,13 +45,11 @@
         "slug": "pasillo-cafeteria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/4.pasillo_cafeteria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "226.1800",
-        "pitch_inicial": "-4.1800",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 4,
-        "created_at": "2026-08-15 17:01:10",
-        "updated_at": "2026-09-16 03:51:11"
+        "yaw_inicial": 226.18,
+        "pitch_inicial": -4.18,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 4
     },
     {
         "id": 44,
@@ -66,13 +58,11 @@
         "slug": "parque-cafeteria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/5.parque_cafeteria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "212.8000",
-        "pitch_inicial": "0.7100",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 5,
-        "created_at": "2026-08-15 17:01:15",
-        "updated_at": "2026-09-16 03:56:23"
+        "yaw_inicial": 212.8,
+        "pitch_inicial": 0.71,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 5
     },
     {
         "id": 45,
@@ -81,13 +71,11 @@
         "slug": "capilla",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/6.capilla.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "277.8900",
-        "pitch_inicial": "-1.9900",
-        "hfov_inicial": "48.00",
-        "es_escena_inicial": 0,
-        "orden": 6,
-        "created_at": "2026-08-15 17:01:18",
-        "updated_at": "2026-09-16 03:57:30"
+        "yaw_inicial": 277.89,
+        "pitch_inicial": -1.99,
+        "hfov_inicial": 48.0,
+        "es_escena_inicial": false,
+        "orden": 6
     },
     {
         "id": 46,
@@ -96,13 +84,11 @@
         "slug": "escalera-cafeteria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/7.escalera_cafeteria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "39.4200",
-        "pitch_inicial": "-6.3100",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 7,
-        "created_at": "2026-08-15 17:01:22",
-        "updated_at": "2026-09-16 03:57:55"
+        "yaw_inicial": 39.42,
+        "pitch_inicial": -6.31,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 7
     },
     {
         "id": 47,
@@ -111,13 +97,11 @@
         "slug": "piso-dos-calle",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/8.piso_dos_calle.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "140.5500",
-        "pitch_inicial": "-3.8500",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 8,
-        "created_at": "2026-08-15 17:01:26",
-        "updated_at": "2026-09-16 03:59:40"
+        "yaw_inicial": 140.55,
+        "pitch_inicial": -3.85,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 8
     },
     {
         "id": 48,
@@ -126,13 +110,11 @@
         "slug": "pasillo-calle",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/9.pasillo_calle.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 9,
-        "created_at": "2026-08-15 17:01:30",
-        "updated_at": "2026-08-15 17:01:30"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 9
     },
     {
         "id": 49,
@@ -141,13 +123,11 @@
         "slug": "lobby-piso-dos",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/10.lobby_piso_dos.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 10,
-        "created_at": "2026-08-15 17:01:36",
-        "updated_at": "2026-08-15 17:01:36"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 10
     },
     {
         "id": 50,
@@ -156,13 +136,11 @@
         "slug": "pasillo-cancha",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/11.pasillo_cancha.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "325.6300",
-        "pitch_inicial": "-2.5200",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 11,
-        "created_at": "2026-08-15 17:01:39",
-        "updated_at": "2026-09-16 04:04:15"
+        "yaw_inicial": 325.63,
+        "pitch_inicial": -2.52,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 11
     },
     {
         "id": 51,
@@ -171,13 +149,11 @@
         "slug": "pasillo-informatica",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/12.pasillo_informatica.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 12,
-        "created_at": "2026-08-15 17:01:42",
-        "updated_at": "2026-08-15 17:01:42"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 12
     },
     {
         "id": 52,
@@ -186,13 +162,11 @@
         "slug": "informatica-a",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/13.informatica_a.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "13.4300",
-        "pitch_inicial": "-15.0500",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 13,
-        "created_at": "2026-08-15 17:01:46",
-        "updated_at": "2026-09-16 04:10:36"
+        "yaw_inicial": 13.43,
+        "pitch_inicial": -15.05,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 13
     },
     {
         "id": 53,
@@ -201,13 +175,11 @@
         "slug": "informatica-b",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/14.informatica_b.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "98.6600",
-        "pitch_inicial": "-11.8400",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 14,
-        "created_at": "2026-08-15 17:01:49",
-        "updated_at": "2026-09-16 04:11:32"
+        "yaw_inicial": 98.66,
+        "pitch_inicial": -11.84,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 14
     },
     {
         "id": 54,
@@ -216,13 +188,11 @@
         "slug": "esacleras-dos-cancha",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/15.esacleras_dos_cancha.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "119.4700",
-        "pitch_inicial": "-6.8200",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 15,
-        "created_at": "2026-08-15 17:01:53",
-        "updated_at": "2026-09-16 04:12:48"
+        "yaw_inicial": 119.47,
+        "pitch_inicial": -6.82,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 15
     },
     {
         "id": 55,
@@ -231,13 +201,11 @@
         "slug": "sala-tercer-psio",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/16.sala_tercer_psio.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "109.6400",
-        "pitch_inicial": "-3.8300",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 16,
-        "created_at": "2026-08-15 17:01:56",
-        "updated_at": "2026-09-16 04:14:57"
+        "yaw_inicial": 109.64,
+        "pitch_inicial": -3.83,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 16
     },
     {
         "id": 56,
@@ -246,13 +214,11 @@
         "slug": "esacleras-tercer-calle",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/17.esacleras_tercer_calle.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "74.2900",
-        "pitch_inicial": "-10.0400",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 17,
-        "created_at": "2026-08-15 17:02:00",
-        "updated_at": "2026-09-16 04:15:21"
+        "yaw_inicial": 74.29,
+        "pitch_inicial": -10.04,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 17
     },
     {
         "id": 57,
@@ -261,13 +227,11 @@
         "slug": "escaleras-dos-canchas",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/18.escaleras_dos_canchas.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "19.0500",
-        "pitch_inicial": "-1.1500",
-        "hfov_inicial": "44.00",
-        "es_escena_inicial": 0,
-        "orden": 18,
-        "created_at": "2026-08-15 17:02:03",
-        "updated_at": "2026-09-16 04:16:11"
+        "yaw_inicial": 19.05,
+        "pitch_inicial": -1.15,
+        "hfov_inicial": 44.0,
+        "es_escena_inicial": false,
+        "orden": 18
     },
     {
         "id": 58,
@@ -276,13 +240,11 @@
         "slug": "cancha-pequena",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/19.cancha_pequeña.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 19,
-        "created_at": "2026-08-15 17:02:06",
-        "updated_at": "2026-08-15 17:02:06"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 19
     },
     {
         "id": 59,
@@ -291,13 +253,11 @@
         "slug": "cancha-grande",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/20.cancha_grande.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "26.7800",
-        "pitch_inicial": "1.2300",
-        "hfov_inicial": "41.00",
-        "es_escena_inicial": 0,
-        "orden": 20,
-        "created_at": "2026-08-15 17:02:09",
-        "updated_at": "2026-09-16 04:32:08"
+        "yaw_inicial": 26.78,
+        "pitch_inicial": 1.23,
+        "hfov_inicial": 41.0,
+        "es_escena_inicial": false,
+        "orden": 20
     },
     {
         "id": 60,
@@ -306,13 +266,11 @@
         "slug": "zona-verde-cancha",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/21.zona_verde_cancha.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 21,
-        "created_at": "2026-08-15 17:02:13",
-        "updated_at": "2026-08-15 17:02:13"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 21
     },
     {
         "id": 61,
@@ -321,13 +279,11 @@
         "slug": "zona-verde",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/22.zona_verde.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "74.3300",
-        "pitch_inicial": "7.4400",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 22,
-        "created_at": "2026-08-15 17:02:17",
-        "updated_at": "2026-09-16 18:03:51"
+        "yaw_inicial": 74.33,
+        "pitch_inicial": 7.44,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 22
     },
     {
         "id": 62,
@@ -336,13 +292,11 @@
         "slug": "pasillo-zona-verde",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/23.pasillo_zona_verde.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 23,
-        "created_at": "2026-08-15 17:02:22",
-        "updated_at": "2026-08-15 17:02:22"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 23
     },
     {
         "id": 63,
@@ -351,13 +305,11 @@
         "slug": "puerta-entrada-zona-verde",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/24.puerta_entrada_zona_verde.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "21.5500",
-        "pitch_inicial": "-0.5200",
-        "hfov_inicial": "51.00",
-        "es_escena_inicial": 0,
-        "orden": 24,
-        "created_at": "2026-08-15 17:02:25",
-        "updated_at": "2026-09-16 18:07:54"
+        "yaw_inicial": 21.55,
+        "pitch_inicial": -0.52,
+        "hfov_inicial": 51.0,
+        "es_escena_inicial": false,
+        "orden": 24
     },
     {
         "id": 64,
@@ -366,13 +318,11 @@
         "slug": "parque",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/25.parque.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "31.9300",
-        "pitch_inicial": "0.6500",
-        "hfov_inicial": "30.00",
-        "es_escena_inicial": 0,
-        "orden": 25,
-        "created_at": "2026-08-15 17:02:28",
-        "updated_at": "2026-09-16 18:13:33"
+        "yaw_inicial": 31.93,
+        "pitch_inicial": 0.65,
+        "hfov_inicial": 30.0,
+        "es_escena_inicial": false,
+        "orden": 25
     },
     {
         "id": 65,
@@ -381,13 +331,11 @@
         "slug": "escaleras-parque",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/26.escaleras_parque.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "73.5700",
-        "pitch_inicial": "-2.2900",
-        "hfov_inicial": "39.00",
-        "es_escena_inicial": 0,
-        "orden": 26,
-        "created_at": "2026-08-15 17:02:31",
-        "updated_at": "2026-09-16 18:14:39"
+        "yaw_inicial": 73.57,
+        "pitch_inicial": -2.29,
+        "hfov_inicial": 39.0,
+        "es_escena_inicial": false,
+        "orden": 26
     },
     {
         "id": 66,
@@ -396,13 +344,11 @@
         "slug": "escaleras-dos-parque",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/27.escaleras_dos_parque.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "330.1800",
-        "pitch_inicial": "11.9200",
-        "hfov_inicial": "39.00",
-        "es_escena_inicial": 0,
-        "orden": 27,
-        "created_at": "2026-08-15 17:02:33",
-        "updated_at": "2026-09-16 18:20:33"
+        "yaw_inicial": 330.18,
+        "pitch_inicial": 11.92,
+        "hfov_inicial": 39.0,
+        "es_escena_inicial": false,
+        "orden": 27
     },
     {
         "id": 67,
@@ -411,13 +357,11 @@
         "slug": "pasillo-piso-dos-primaria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/28.pasillo_piso_dos_primaria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "179.4800",
-        "pitch_inicial": "-6.3400",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 28,
-        "created_at": "2026-08-15 17:02:36",
-        "updated_at": "2026-09-16 18:23:10"
+        "yaw_inicial": 179.48,
+        "pitch_inicial": -6.34,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 28
     },
     {
         "id": 68,
@@ -426,13 +370,11 @@
         "slug": "salones-piso-dos-primaria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/29.salones_piso_dos_primaria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 29,
-        "created_at": "2026-08-15 17:02:38",
-        "updated_at": "2026-08-15 17:02:38"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 29
     },
     {
         "id": 69,
@@ -441,13 +383,11 @@
         "slug": "cancha-primaria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/30.cancha_primaria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "82.5000",
-        "pitch_inicial": "-5.6500",
-        "hfov_inicial": "41.00",
-        "es_escena_inicial": 0,
-        "orden": 30,
-        "created_at": "2026-08-15 17:02:40",
-        "updated_at": "2026-09-16 18:26:46"
+        "yaw_inicial": 82.5,
+        "pitch_inicial": -5.65,
+        "hfov_inicial": 41.0,
+        "es_escena_inicial": false,
+        "orden": 30
     },
     {
         "id": 70,
@@ -456,13 +396,11 @@
         "slug": "cancha-primaria-dos",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/31.cancha_primaria_dos.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "272.6100",
-        "pitch_inicial": "-1.1900",
-        "hfov_inicial": "58.00",
-        "es_escena_inicial": 0,
-        "orden": 31,
-        "created_at": "2026-08-15 17:02:42",
-        "updated_at": "2026-09-16 18:28:45"
+        "yaw_inicial": 272.61,
+        "pitch_inicial": -1.19,
+        "hfov_inicial": 58.0,
+        "es_escena_inicial": false,
+        "orden": 31
     },
     {
         "id": 71,
@@ -471,13 +409,11 @@
         "slug": "pasillo-entrada-primaria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/32.pasillo_entrada_primaria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "181.9900",
-        "pitch_inicial": "-8.3600",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 32,
-        "created_at": "2026-08-15 17:02:44",
-        "updated_at": "2026-09-16 18:32:38"
+        "yaw_inicial": 181.99,
+        "pitch_inicial": -8.36,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 32
     },
     {
         "id": 72,
@@ -486,13 +422,11 @@
         "slug": "escaleras-entrada-primaria",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/33.escaleras_entrada_primaria.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "138.8400",
-        "pitch_inicial": "1.4600",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 33,
-        "created_at": "2026-08-15 17:02:47",
-        "updated_at": "2026-09-16 18:33:34"
+        "yaw_inicial": 138.84,
+        "pitch_inicial": 1.46,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 33
     },
     {
         "id": 73,
@@ -501,13 +435,11 @@
         "slug": "escaleras-gimnasio",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/34.escaleras_gimnasio.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "295.1400",
-        "pitch_inicial": "2.9000",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 34,
-        "created_at": "2026-08-15 17:02:50",
-        "updated_at": "2026-09-16 18:35:45"
+        "yaw_inicial": 295.14,
+        "pitch_inicial": 2.9,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 34
     },
     {
         "id": 74,
@@ -516,13 +448,11 @@
         "slug": "gimnasio",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/35.gimnasio.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 35,
-        "created_at": "2026-08-15 17:02:53",
-        "updated_at": "2026-08-15 17:02:53"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 35
     },
     {
         "id": 75,
@@ -531,13 +461,11 @@
         "slug": "lobby-profesores",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/36.lobby_profesores.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "204.9300",
-        "pitch_inicial": "-3.1300",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 36,
-        "created_at": "2026-08-15 17:02:56",
-        "updated_at": "2026-09-16 18:38:36"
+        "yaw_inicial": 204.93,
+        "pitch_inicial": -3.13,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 36
     },
     {
         "id": 76,
@@ -546,13 +474,11 @@
         "slug": "lobby-administrativo",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/37.lobby_administrativo.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "284.6900",
-        "pitch_inicial": "-4.7300",
-        "hfov_inicial": "41.00",
-        "es_escena_inicial": 0,
-        "orden": 37,
-        "created_at": "2026-08-15 17:02:58",
-        "updated_at": "2026-09-16 18:39:58"
+        "yaw_inicial": 284.69,
+        "pitch_inicial": -4.73,
+        "hfov_inicial": 41.0,
+        "es_escena_inicial": false,
+        "orden": 37
     },
     {
         "id": 77,
@@ -561,13 +487,11 @@
         "slug": "lobby-biblioteca",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/38.lobby_biblioteca.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "0.0000",
-        "pitch_inicial": "0.0000",
-        "hfov_inicial": "100.00",
-        "es_escena_inicial": 0,
-        "orden": 38,
-        "created_at": "2026-08-15 17:03:01",
-        "updated_at": "2026-08-15 17:03:01"
+        "yaw_inicial": 0.0,
+        "pitch_inicial": 0.0,
+        "hfov_inicial": 100.0,
+        "es_escena_inicial": false,
+        "orden": 38
     },
     {
         "id": 78,
@@ -576,12 +500,10 @@
         "slug": "biblioteca",
         "imagen_path": "https://media.colsih.edu.co/recorrido_360/39.biblioteca.jpg",
         "thumbnail_path": null,
-        "yaw_inicial": "189.1200",
-        "pitch_inicial": "-24.1500",
-        "hfov_inicial": "62.00",
-        "es_escena_inicial": 0,
-        "orden": 39,
-        "created_at": "2026-08-15 17:03:03",
-        "updated_at": "2026-09-16 18:41:34"
+        "yaw_inicial": 189.12,
+        "pitch_inicial": -24.15,
+        "hfov_inicial": 62.0,
+        "es_escena_inicial": false,
+        "orden": 39
     }
 ]

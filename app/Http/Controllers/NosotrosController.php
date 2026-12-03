@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Contenido;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -29,10 +30,7 @@ class NosotrosController extends Controller
 
     public function equipo(): Response
     {
-        $equipo = \App\Models\EquipoMember::where('activo', true)
-            ->orderBy('orden')
-            ->orderBy('nombre')
-            ->get();
+        $equipo = Contenido::equipo();
 
         return Inertia::render('Nosotros/Equipo', [
             'equipo' => $equipo

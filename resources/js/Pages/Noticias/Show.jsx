@@ -137,7 +137,7 @@ function BloqueRenderer({ bloque, onOpenVideo, onOpenImage }) {
 
         case 'video': {
             const embedUrl     = toEmbedUrl(bloque.url);
-            const videoFileSrc = bloque.videoFile ? `/storage/${bloque.videoFile}` : null;
+            const videoFileSrc = bloque.videoFile ? mediaUrl(bloque.videoFile) : null;
             const posterSrc    = bloque.poster ? mediaUrl(bloque.poster) : getYouTubeThumbnailUrl(bloque.url || '');
             if (!embedUrl && !videoFileSrc) return null;
             return (

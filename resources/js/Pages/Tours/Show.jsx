@@ -177,8 +177,8 @@ const DEFAULT_SCENES = [
     }
 ];
 
-export default function Show({ tour = null, is_preview = false }) {
-    if (tour?.en_construccion && !is_preview) {
+export default function Show({ tour = null }) {
+    if (tour?.en_construccion) {
         return (
             <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center select-none font-sans relative overflow-hidden">
                 <Head title="Recorrido 360° en Construcción | COLSIH" />
@@ -281,11 +281,6 @@ export default function Show({ tour = null, is_preview = false }) {
                                     <h1 className="text-slate-900 dark:text-white font-extrabold text-[11px] sm:text-sm leading-tight truncate max-w-[calc(100vw-210px)] sm:max-w-[240px]">
                                         {activeScene?.nombre || 'Espacio 360°'}
                                     </h1>
-                                    {is_preview && (
-                                        <span className="bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 text-[9px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
-                                            Preview
-                                        </span>
-                                    )}
                                 </div>
                                 <span className="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate hidden sm:block">
                                     Colegio Santa Isabel de Hungría • Tour 360°

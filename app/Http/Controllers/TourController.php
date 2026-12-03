@@ -38,9 +38,6 @@ class TourController extends Controller
             $tour = null;
         }
 
-        return Inertia::render('Tours/Show', [
-            'tour'       => $tour,
-            'is_preview' => request()->boolean('preview'),
-        ]);
+        return Inertia::render('Tours/Show', ['tour' => $tour]);
     }
 }

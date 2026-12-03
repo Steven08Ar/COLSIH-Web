@@ -127,7 +127,6 @@ Route::get('/recorrido-virtual/{slug?}', [TourController::class, 'show'])->name(
 // Contacto
 Route::prefix('contacto')->name('contacto.')->group(function () {
     Route::get('/', [ContactoController::class, 'index'])->name('index');
-    Route::post('/', [ContactoController::class, 'store'])->middleware('throttle:contacto')->name('store');
 });
 
 // Suscripción al boletín

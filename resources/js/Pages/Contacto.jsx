@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { useForm } from '@inertiajs/react';
+import { useState } from 'react';
 import AppLayout from '@/Layouts/AppLayout';
 import ScrollReveal from './HomeSections/ScrollReveal';
 import { 
@@ -13,6 +13,8 @@ import {
     HeartHandshake 
 } from 'lucide-react';
 
+const WA_NUMBER = '573151458309';
+
 const getAreaIcon = (area) => {
     const areaLower = (area || '').toLowerCase();
     if (areaLower.includes('rector')) return Award;
@@ -24,13 +26,14 @@ const getAreaIcon = (area) => {
 };
 
 export default function Contacto() {
-    const { data, setData, post, processing, errors, reset, wasSuccessful } = useForm({
-        nombre: '',
-        email: '',
-        telefono: '',
-        asunto: '',
-        mensaje: '',
-    });
+    const [data, setDatos] = useState({ nombre: '', email: '', telefono: '', asunto: '', mensaje: '' });
+    const [errors, setErrors] = useState({});
+    const [enlace, setEnlace] = useState('');
+
+    const setData = (campo, valor) => {
+        setDatos((previos) => ({ ...previos, [campo]: valor }));
+        setEnlace('');
+    };
 
     // Official administrative contact card records matching Equipo.jsx
     const administracion = [
@@ -43,7 +46,31 @@ export default function Contacto() {
 
     function handleSubmit(e) {
         e.preventDefault();
-        post('/contacto', { onSuccess: () => reset() });
+
+        const v = Object.fromEntries(Object.entries(data).map(([k, valor]) => [k, valor.trim()]));
+        const fallos = {};
+        ['nombre', 'email', 'asunto', 'mensaje'].forEach((campo) => {
+            if (!v[campo]) fallos[campo] = 'Este campo es obligatorio.';
+        });
+        if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) fallos.email = 'Ingresa un correo electrónico válido.';
+        if (v.mensaje && v.mensaje.length < 10) fallos.mensaje = 'El mensaje debe tener al menos 10 caracteres.';
+        setErrors(fallos);
+        if (Object.keys(fallos).length) return;
+
+        const texto = [
+            'Hola, escribo desde el formulario de contacto del sitio web.',
+            '',
+            `*Nombre:* ${v.nombre}`,
+            `*Correo:* ${v.email}`,
+            v.telefono ? `*Teléfono:* ${v.telefono}` : null,
+            `*Asunto:* ${v.asunto}`,
+            '',
+            v.mensaje,
+        ].filter((linea) => linea !== null).join('\n');
+
+        const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
+        setEnlace(url);
+        window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     return (
@@ -174,9 +201,10 @@ export default function Contacto() {
                                     </p>
                                 </div>
 
-                                {wasSuccessful && (
+                                {enlace && (
                                     <div className="p-4 bg-emerald-50 border border-emerald-100 text-emerald-600 rounded-2xl text-xs font-bold font-sans" role="alert">
-                                        Tu mensaje fue enviado correctamente. Te responderemos pronto.
+                                        Tu mensaje está listo en WhatsApp: pulsa “Enviar” allí para que nos llegue.{' '}
+                                        <a href={enlace} target="_blank" rel="noopener noreferrer" className="underline">¿No se abrió? Toca aquí.</a>
                                     </div>
                                 )}
 
@@ -186,7 +214,7 @@ export default function Contacto() {
                                         <div className="space-y-2">
                                             <label htmlFor="nombre" className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 font-sans">Nombre completo *</label>
                                             <input
-                                                id="nombre"
+                                                maxLength={150} id="nombre"
                                                 type="text"
                                                 value={data.nombre}
                                                 onChange={(e) => setData('nombre', e.target.value)}
@@ -199,7 +227,7 @@ export default function Contacto() {
                                         <div className="space-y-2">
                                             <label htmlFor="email" className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 font-sans">Correo electrónico *</label>
                                             <input
-                                                id="email"
+                                                maxLength={150} id="email"
                                                 type="email"
                                                 value={data.email}
                                                 onChange={(e) => setData('email', e.target.value)}
@@ -214,7 +242,7 @@ export default function Contacto() {
                                         <div className="space-y-2">
                                             <label htmlFor="telefono" className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 font-sans">Teléfono (opcional)</label>
                                             <input
-                                                id="telefono"
+                                                maxLength={20} id="telefono"
                                                 type="tel"
                                                 value={data.telefono}
                                                 onChange={(e) => setData('telefono', e.target.value)}
@@ -226,7 +254,7 @@ export default function Contacto() {
                                         <div className="space-y-2">
                                             <label htmlFor="asunto" className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 font-sans">Asunto *</label>
                                             <input
-                                                id="asunto"
+                                                maxLength={200} id="asunto"
                                                 type="text"
                                                 value={data.asunto}
                                                 onChange={(e) => setData('asunto', e.target.value)}
@@ -240,7 +268,7 @@ export default function Contacto() {
                                     <div className="space-y-2">
                                         <label htmlFor="mensaje" className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 font-sans">Mensaje *</label>
                                         <textarea
-                                            id="mensaje"
+                                            maxLength={2000} id="mensaje"
                                             rows={5}
                                             value={data.mensaje}
                                             onChange={(e) => setData('mensaje', e.target.value)}
@@ -252,15 +280,9 @@ export default function Contacto() {
 
                                     <button 
                                         type="submit" 
-                                        disabled={processing}
                                         className="btn-pill-3d-blue w-full text-xs py-4"
                                     >
-                                        {processing ? (
-                                            <>
-                                                <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                                                Enviando…
-                                            </>
-                                        ) : 'Enviar mensaje'}
+                                        Enviar por WhatsApp
                                     </button>
                                 </form>
                             </ScrollReveal>

@@ -2,27 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreMensajeContactoRequest;
-use App\Mail\ContactoRecibido;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ContactoController extends Controller
 {
+    // El formulario envía el mensaje por WhatsApp desde el navegador
     public function index(): Response
     {
         return Inertia::render('Contacto');
     }
-
-    public function store(StoreMensajeContactoRequest $request): RedirectResponse
-    {
-        Mail::to('colsantaisabeldehungria.fblanca@gmail.com')
-            ->send(new ContactoRecibido($request->validated()));
-
-        return redirect()->route('contacto.index')
-            ->with('success', 'Tu mensaje fue enviado. Te responderemos pronto.');
-    }
 }
-

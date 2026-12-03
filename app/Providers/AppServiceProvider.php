@@ -17,7 +17,6 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        RateLimiter::for('contacto', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
         RateLimiter::for('suscripcion', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
 
         // Forzar HTTPS en producción y cualquier entorno no-local (Cloudflare, Nginx proxy)

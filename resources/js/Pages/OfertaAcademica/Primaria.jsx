@@ -30,11 +30,11 @@ const areas = [
 ];
 
 const grados = [
-    { num: '1°', nombre: 'Primero', edad: '6 - 7 Años', color: '#7DD3FC', texto: '#061826', enfoque: 'Consolidación de la lectoescritura fluida, iniciación al laboratorio de lógica y razonamiento numérico.' },
-    { num: '2°', nombre: 'Segundo', edad: '7 - 8 Años', color: '#003C8F', texto: '#FFFFFF', enfoque: 'Comprensión lectora avanzada, operaciones matemáticas fundamentales y proyectos de aula interactivos.' },
-    { num: '3°', nombre: 'Tercero', edad: '8 - 9 Años', color: '#FBBF24', texto: '#061826', enfoque: 'Desarrollo del pensamiento científico inicial, experiencias de laboratorio y trabajo en equipo.' },
-    { num: '4°', nombre: 'Cuarto', edad: '9 - 10 Años', color: '#800A15', texto: '#FFFFFF', enfoque: 'Autonomía académica, informática aplicada, habilidades digitales y cultura de investigación.' },
-    { num: '5°', nombre: 'Quinto', edad: '10 - 11 Años', color: '#001659', texto: '#FFFFFF', enfoque: 'Liderazgo escolar, investigación guiada, inglés avanzado y preparación integral para la secundaria.' },
+    { num: '1°', nombre: 'Primero', color: '#7DD3FC', texto: '#061826', enfoque: 'Consolidación de la lectoescritura fluida, iniciación al laboratorio de lógica y razonamiento numérico.' },
+    { num: '2°', nombre: 'Segundo', color: '#003C8F', texto: '#FFFFFF', enfoque: 'Comprensión lectora avanzada, operaciones matemáticas fundamentales y proyectos de aula interactivos.' },
+    { num: '3°', nombre: 'Tercero', color: '#FBBF24', texto: '#061826', enfoque: 'Desarrollo del pensamiento científico inicial, experiencias de laboratorio y trabajo en equipo.' },
+    { num: '4°', nombre: 'Cuarto', color: '#800A15', texto: '#FFFFFF', enfoque: 'Autonomía académica, informática aplicada, habilidades digitales y cultura de investigación.' },
+    { num: '5°', nombre: 'Quinto', color: '#001659', texto: '#FFFFFF', enfoque: 'Liderazgo escolar, investigación guiada, inglés avanzado y preparación integral para la secundaria.' },
 ];
 
 // Silueta de nube (mismas medidas del diseño en Figma)
@@ -223,7 +223,6 @@ export default function Primaria() {
                                             </span>
                                         </div>
                                         <h3 className="mt-2 text-[26px] text-[#061826]" style={fuenteTitulos}>{g.nombre}</h3>
-                                        <span className="mt-2 rounded-full bg-[#E0F2FE] px-4 py-1 text-xs font-extrabold text-[#003C8F]">{g.edad}</span>
                                         <p className="mt-5 text-[12.5px] font-medium leading-relaxed text-slate-600">{g.enfoque}</p>
                                         <span className="mt-auto pt-6 text-[10px] font-bold text-[#003C8F]">✓ Formación Integral Salesiana</span>
                                     </article>

@@ -1,264 +1,261 @@
 import { Head, Link } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
 import ScrollReveal from '../HomeSections/ScrollReveal';
-import { Rocket, BookOpen, Microscope, Brain, Globe, Trees, Trophy, Sparkles, ArrowRight, CheckCircle2, Calculator, Laptop, Compass } from 'lucide-react';
 
-const gradosPrimaria = [
-    {
-        grado: 'Primero (1°)',
-        edad: '6 - 7 Años',
-        badgeColor: 'bg-cyan-100 text-cyan-800 border-cyan-300',
-        icon: BookOpen,
-        iconColor: 'text-cyan-600 bg-cyan-100 border-cyan-200',
-        enfoque: 'Consolidación de la lectoescritura fluida, iniciación al laboratorio de lógica y razonamiento numérico.'
-    },
-    {
-        grado: 'Segundo (2°)',
-        edad: '7 - 8 Años',
-        badgeColor: 'bg-blue-100 text-blue-800 border-blue-300',
-        icon: Calculator,
-        iconColor: 'text-blue-600 bg-blue-100 border-blue-200',
-        enfoque: 'Comprensión lectora avanzada, operaciones matemáticas fundamentales y proyectos de aula interactivos.'
-    },
-    {
-        grado: 'Tercero (3°)',
-        edad: '8 - 9 Años',
-        badgeColor: 'bg-violet-100 text-violet-800 border-violet-300',
-        icon: Microscope,
-        iconColor: 'text-violet-600 bg-violet-100 border-violet-200',
-        enfoque: 'Desarrollo del pensamiento científico inicial, experiencias de laboratorio y trabajo en equipo.'
-    },
-    {
-        grado: 'Cuarto (4°)',
-        edad: '9 - 10 Años',
-        badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-300',
-        icon: Laptop,
-        iconColor: 'text-indigo-600 bg-indigo-100 border-indigo-200',
-        enfoque: 'Autonomía académica, informática aplicada, habilidades digitales y cultura de investigación.'
-    },
-    {
-        grado: 'Quinto (5°)',
-        edad: '10 - 11 Años',
-        badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        icon: Trophy,
-        iconColor: 'text-emerald-600 bg-emerald-100 border-emerald-200',
-        enfoque: 'Liderazgo escolar, investigación guiada, inglés avanzado y preparación integral para la secundaria.'
-    },
-];
+const FOTO_PORTADA = 'https://media.colsih.edu.co/ofertas_academicas/primaria.JPG';
+const FOTO_APRENDIZAJE = '/valores/Respeto/IMG_8151.jpg';
+const fuenteTitulos = { fontFamily: "'Bagel Fat One', 'Poppins', sans-serif" };
 
-const pilaresPrimaria = [
+const areas = [
     {
-        icon: Calculator,
-        color: 'bg-cyan-100 text-cyan-700 border-cyan-300',
         titulo: 'Pensamiento Lógico y STEM',
-        desc: 'Desarrollo de la capacidad analítica, resolución de problemas prácticos y razonamiento cuantitativo mediante retos creativos.'
+        desc: 'Desarrollo de la capacidad analítica, resolución de problemas prácticos y razonamiento cuantitativo mediante retos creativos.',
+        clase: 'bg-[#003C8F] text-white sm:-rotate-2',
     },
     {
-        icon: BookOpen,
-        color: 'bg-violet-100 text-violet-700 border-violet-300',
         titulo: 'Lectoescritura Creativa',
-        desc: 'Fomento del pensamiento crítico a través de la producción de textos, debates de aula y amor por la literatura juvenil.'
+        desc: 'Fomento del pensamiento crítico a través de la producción de textos, debates de aula y amor por la literatura juvenil.',
+        clase: 'bg-[#FBBF24] text-[#061826] sm:rotate-2',
     },
     {
-        icon: Globe,
-        color: 'bg-blue-100 text-blue-700 border-blue-300',
         titulo: 'Inglés Intensivo',
-        desc: 'Enfoque comunicativo práctico con estándares internacionales, fortaleciendo la conversación, lectura e interacción bilingüe.'
+        desc: 'Enfoque comunicativo práctico con estándares internacionales, fortaleciendo la conversación, lectura e interacción bilingüe.',
+        clase: 'bg-[#E0F2FE] text-[#061826] sm:rotate-1',
     },
     {
-        icon: Trees,
-        color: 'bg-emerald-100 text-emerald-700 border-emerald-300',
         titulo: 'Conciencia Ambiental y Cuidado',
-        desc: 'Proyectos ecológicos escolares de investigación y cuidado de la naturaleza orientados al compromiso con el entorno.'
-    }
+        desc: 'Proyectos ecológicos escolares de investigación y cuidado de la naturaleza orientados al compromiso con el entorno.',
+        clase: 'bg-[#800A15] text-white sm:-rotate-1',
+    },
 ];
+
+const grados = [
+    { num: '1°', nombre: 'Primero', edad: '6 - 7 Años', color: '#7DD3FC', texto: '#061826', enfoque: 'Consolidación de la lectoescritura fluida, iniciación al laboratorio de lógica y razonamiento numérico.' },
+    { num: '2°', nombre: 'Segundo', edad: '7 - 8 Años', color: '#003C8F', texto: '#FFFFFF', enfoque: 'Comprensión lectora avanzada, operaciones matemáticas fundamentales y proyectos de aula interactivos.' },
+    { num: '3°', nombre: 'Tercero', edad: '8 - 9 Años', color: '#FBBF24', texto: '#061826', enfoque: 'Desarrollo del pensamiento científico inicial, experiencias de laboratorio y trabajo en equipo.' },
+    { num: '4°', nombre: 'Cuarto', edad: '9 - 10 Años', color: '#800A15', texto: '#FFFFFF', enfoque: 'Autonomía académica, informática aplicada, habilidades digitales y cultura de investigación.' },
+    { num: '5°', nombre: 'Quinto', edad: '10 - 11 Años', color: '#001659', texto: '#FFFFFF', enfoque: 'Liderazgo escolar, investigación guiada, inglés avanzado y preparación integral para la secundaria.' },
+];
+
+// Silueta de nube (mismas medidas del diseño en Figma)
+function Nube() {
+    return (
+        <>
+            <rect x="40" y="170" width="820" height="510" rx="150" />
+            <circle cx="130" cy="310" r="130" />
+            <circle cx="315" cy="225" r="165" />
+            <circle cx="540" cy="240" r="150" />
+            <circle cx="715" cy="155" r="155" />
+            <circle cx="790" cy="280" r="130" />
+        </>
+    );
+}
+
+function Estrella({ puntas = 5, interior = 0.45, color, className = '', borde }) {
+    const d = Array.from({ length: puntas * 2 }, (_, i) => {
+        const a = (Math.PI * i) / puntas - Math.PI / 2;
+        const r = i % 2 ? 46 * interior : 46;
+        return `${i ? 'L' : 'M'} ${(50 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)}`;
+    }).join(' ');
+
+    return (
+        <svg viewBox="0 0 100 100" className={`absolute pointer-events-none ${className}`} aria-hidden="true">
+            <path d={`${d} Z`} fill={color} stroke={borde} strokeWidth={borde ? 6 : 0} strokeLinejoin="round" />
+        </svg>
+    );
+}
+
+// Caja con borde ondulado tipo estampilla
+function Estampilla({ color, className = '', children }) {
+    const punto = `radial-gradient(circle, ${color} 8px, transparent 8.5px)`;
+    const horizontal = { backgroundImage: punto, backgroundSize: '22px 16px', backgroundRepeat: 'round no-repeat' };
+    const vertical = { backgroundImage: punto, backgroundSize: '16px 22px', backgroundRepeat: 'no-repeat round' };
+
+    return (
+        <div className={`relative ${className}`} style={{ backgroundColor: color }}>
+            <span aria-hidden="true" className="absolute inset-x-0 -top-2 h-4" style={horizontal} />
+            <span aria-hidden="true" className="absolute inset-x-0 -bottom-2 h-4" style={horizontal} />
+            <span aria-hidden="true" className="absolute inset-y-0 -left-2 w-4" style={vertical} />
+            <span aria-hidden="true" className="absolute inset-y-0 -right-2 w-4" style={vertical} />
+            {children}
+        </div>
+    );
+}
 
 export default function Primaria() {
     return (
         <AppLayout>
-            <Head title="Básica Primaria | Oferta Académica COLSIH" />
+            <Head title="Básica Primaria | Oferta Académica COLSIH">
+                <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet" />
+            </Head>
 
-            {/* 1. HERO JUVENIL PRIMARIA (Cian / Índigo / Violeta / Esmeralda) */}
-            <section className="relative min-h-[680px] md:min-h-[760px] pt-36 pb-32 md:pt-44 md:pb-40 bg-[#061826] overflow-hidden select-none flex items-center">
-                
-                {/* Imagen vertical de fondo enfocada a los estudiantes de primaria */}
-                <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-                    <img
-                        src="https://media.colsih.edu.co/ofertas_academicas/primaria.JPG"
-                        alt="Estudiantes de Primaria COLSIH"
-                        className="absolute top-0 right-0 w-full md:w-[65%] lg:w-[58%] h-full object-cover object-[center_60%] contrast-[1.05] brightness-90 md:brightness-95 scale-105"
+            {/* 1. PORTADA CON FOTO EN FORMA DE NUBE */}
+            <section className="relative bg-white overflow-hidden">
+                <div className="relative bg-[#001659] px-6 pt-32 md:pt-32 text-center pb-[calc(min(100vw,945px)*0.34)]">
+                    {/* Garabatos de fondo */}
+                    <Estrella color="rgba(125,211,252,.16)" className="w-7 left-[6%] top-40" />
+                    <Estrella color="rgba(125,211,252,.16)" className="w-7 right-[8%] top-60" />
+                    <Estrella color="rgba(125,211,252,.16)" className="w-7 left-[12%] top-[420px] hidden md:block" />
+                    <Estrella color="rgba(125,211,252,.16)" className="w-7 right-[20%] top-28 hidden md:block" />
+                    <span aria-hidden="true" className="absolute left-[9%] top-[320px] w-6 h-6 rounded-full border-4 border-white/10" />
+                    <span aria-hidden="true" className="absolute right-[18%] top-36 w-6 h-6 rounded-full border-4 border-white/10" />
+
+                    <div className="relative z-10 max-w-[1300px] mx-auto">
+                        <span className="inline-block px-6 py-2 rounded-full bg-[#7DD3FC]/15 text-[#7DD3FC] text-xs md:text-sm font-black uppercase tracking-wide">
+                            Básica Primaria • Grados 1° a 5°
+                        </span>
+                        <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[66px] leading-[1.1] text-white uppercase" style={fuenteTitulos}>
+                            Explorar, aprender y liderar
+                        </h1>
+                        <p className="mt-6 max-w-[840px] mx-auto text-base md:text-[17px] font-medium leading-relaxed text-[#D6E8FC]">
+                            Exploración y bases para aprender, indagar y liderar. Acompañamos el desarrollo del pensamiento crítico, la investigación científica y la convivencia juvenil de nuestros niños en un ambiente estimulante y fraterno.
+                        </p>
+                        <div className="mt-8 flex flex-wrap justify-center gap-4">
+                            <Link href="/admisiones" className="px-8 py-4 rounded-full bg-[#FBBF24] text-[#061826] text-sm font-black hover:scale-105 transition-transform">
+                                Iniciar Admisión Primaria →
+                            </Link>
+                            <a href="#grados" className="px-8 py-4 rounded-full bg-white text-[#001659] text-sm font-black hover:scale-105 transition-transform">
+                                Ver Grados
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Borde inferior ondulado */}
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-full h-6"
+                        style={{ backgroundImage: 'radial-gradient(circle at 50% 0, #001659 23px, transparent 23.5px)', backgroundSize: '48px 24px', backgroundRepeat: 'round no-repeat' }}
                     />
                 </div>
 
-                {/* Sombra gradiente para móvil */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#061826] via-[#061826]/90 to-[#061826]/60 md:hidden z-10 pointer-events-none"></div>
-
-                {/* Sombra gradiente de izquierda a derecha para escritorio */}
-                <div className="absolute inset-y-0 left-0 w-full md:w-[70%] lg:w-[60%] z-10 hidden md:block pointer-events-none">
-                    <div className="w-full h-full bg-gradient-to-r from-[#061826] via-[#061826] via-75% to-transparent"></div>
-                </div>
-
-                {/* Blobs luminosos juveniles Cian y Violeta */}
-                <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[450px] h-[450px] bg-cyan-500/20 rounded-full blur-[130px] pointer-events-none z-10 animate-pulse"></div>
-                <div className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] bg-violet-500/15 rounded-full blur-[120px] pointer-events-none z-10"></div>
-
-                <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-[120px] relative z-20 w-full">
-                    <div className="max-w-3xl space-y-6">
-                        <ScrollReveal distance="translate-y-6">
-                            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-violet-500/20 border border-cyan-400/30 backdrop-blur-md shadow-lg shadow-cyan-500/10">
-                                <Sparkles className="w-4 h-4 text-cyan-300 animate-spin" />
-                                <span className="bg-gradient-to-r from-cyan-300 via-blue-200 to-violet-300 bg-clip-text text-transparent text-xs md:text-sm font-black tracking-wider uppercase font-sans">
-                                    Básica Primaria • Grados 1° a 5°
-                                </span>
-                            </div>
-                        </ScrollReveal>
-
-                        <ScrollReveal distance="translate-y-6" delay={150}>
-                            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-black text-white leading-[1.08] tracking-tight font-sans">
-                                Exploración y bases para <br className="hidden sm:block" />
-                                <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-300 bg-clip-text text-transparent drop-shadow-md">
-                                    aprender, indagar y liderar
-                                </span>
-                            </h1>
-                        </ScrollReveal>
-
-                        <ScrollReveal distance="translate-y-6" delay={300}>
-                            <p className="text-lg md:text-xl font-medium text-cyan-100/90 leading-relaxed max-w-2xl font-sans">
-                                Acompañamos el desarrollo del pensamiento crítico, la investigación científica y la convivencia juvenil de nuestros niños en un ambiente estimulante y fraterno.
-                            </p>
-                        </ScrollReveal>
-
-                        <ScrollReveal distance="translate-y-6" delay={450}>
-                            <div className="flex flex-wrap gap-4 pt-4">
-                                <Link
-                                    href="/admisiones"
-                                    className="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-600 hover:to-violet-700 text-white font-black text-sm md:text-base shadow-xl shadow-cyan-500/20 hover:scale-105 transition-all duration-300 border border-cyan-300/30 flex items-center gap-2"
-                                >
-                                    <span>Iniciar Admisión Primaria</span>
-                                    <ArrowRight className="w-5 h-5" />
-                                </Link>
-                                <a
-                                    href="#grados"
-                                    className="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm backdrop-blur-md border border-white/25 hover:scale-105 transition-all duration-300 flex items-center gap-2"
-                                >
-                                    <span>Ver Grados</span>
-                                    <Compass className="w-4 h-4 text-cyan-300" />
-                                </a>
-                            </div>
-                        </ScrollReveal>
+                <div className="relative z-10 max-w-[945px] mx-auto px-3">
+                    <div className="relative -mt-[32%] pb-10">
+                        <svg viewBox="-10 -30 965 720" className="block w-full h-auto overflow-visible" role="img" aria-label="Estudiantes de Primaria COLSIH">
+                            <defs>
+                                <clipPath id="nube-primaria">
+                                    <Nube />
+                                </clipPath>
+                            </defs>
+                            <g fill="#FBBF24" transform="translate(25 -20)">
+                                <Nube />
+                            </g>
+                            <image href={FOTO_PORTADA} x="0" y="-393" width="920" height="1380" preserveAspectRatio="xMidYMid slice" clipPath="url(#nube-primaria)" />
+                            <path d="M -38 206 C -18 106 72 26 212 16" fill="none" stroke="#FFFFFF" strokeWidth="12" strokeLinecap="round" />
+                            <g stroke="#FBBF24" strokeWidth="12" strokeLinecap="round">
+                                <path d="M 910 26 L 920 -30" />
+                                <path d="M 940 52 L 980 7" />
+                                <path d="M 955 78 L 1010 58" />
+                            </g>
+                        </svg>
+                        <Estrella puntas={4} interior={0.55} color="#FBBF24" borde="#FFFFFF" className="w-16 md:w-24 -left-2 md:-left-20 top-0 rotate-12" />
                     </div>
                 </div>
 
-                {/* Divisor de ola inferior */}
-                <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
-                    <svg className="relative block w-full h-[50px] md:h-[80px]" viewBox="0 0 1440 100" preserveAspectRatio="none">
-                        <path d="M0,100 C380,20 760,90 1080,30 C1200,10 1320,20 1440,60 L1440,100 L0,100 Z" fill="#F0F9FF"></path>
-                    </svg>
-                </div>
+                <Estrella color="#7DD3FC" className="w-10 md:w-14 left-[5%] bottom-16 hidden sm:block" />
+                <Estrella color="#800A15" className="w-8 md:w-11 right-[6%] bottom-10 hidden sm:block" />
             </section>
 
-            {/* 2. ESTRUCTURA DE GRADOS (Juvenil y dinámico) */}
-            <section id="grados" className="py-20 md:py-28 bg-gradient-to-b from-[#F0F9FF] via-[#E0F2FE] to-[#F5F3FF] relative z-10">
-                <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-[120px]">
-                    <div className="text-center max-w-3xl mx-auto mb-16">
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-100 text-cyan-900 font-extrabold text-xs tracking-[3px] uppercase mb-4 border border-cyan-200">
-                            <Compass className="w-4 h-4 text-cyan-600" />
-                            PLAN DE ESTUDIOS JUVENIL
-                        </span>
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+            {/* 2. LO QUE APRENDEN */}
+            <section className="bg-white px-6 py-14 md:py-20">
+                <ScrollReveal distance="translate-y-6">
+                    <div className="max-w-[1200px] mx-auto drop-shadow-[0_12px_28px_rgba(0,23,64,0.10)]">
+                        <Estampilla color="#F0F5FA" className="p-5 md:p-10 lg:p-12">
+                            <div className="grid grid-cols-1 lg:grid-cols-[500px_1fr] gap-10 items-center">
+                                <img
+                                    src={FOTO_APRENDIZAJE}
+                                    alt="Niños de primaria escribiendo en clase"
+                                    loading="lazy"
+                                    className="w-full h-[320px] sm:h-[440px] lg:h-[560px] object-cover rounded-[32px]"
+                                />
+                                <div className="text-center">
+                                    <h2 className="text-3xl md:text-[40px] leading-[1.12] uppercase text-[#061826]" style={fuenteTitulos}>
+                                        Lo que aprenden nuestros niños
+                                    </h2>
+                                    <p className="mt-4 text-sm md:text-[15px] font-medium text-slate-600">
+                                        Áreas de enfoque y fortalezas de la Básica Primaria.
+                                    </p>
+                                    <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5 text-left">
+                                        {areas.map((area) => (
+                                            <article key={area.titulo} className={`rounded-[28px] p-5 sm:min-h-[190px] ${area.clase}`}>
+                                                <h3 className="text-lg leading-tight" style={fuenteTitulos}>{area.titulo}</h3>
+                                                <p className="mt-2 text-xs font-medium leading-relaxed opacity-90">{area.desc}</p>
+                                            </article>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </Estampilla>
+                    </div>
+                </ScrollReveal>
+            </section>
+
+            {/* 3. GRADOS */}
+            <section id="grados" className="relative bg-white px-6 py-14 md:py-20 overflow-hidden scroll-mt-10">
+                <svg viewBox="0 0 160 104" className="hidden lg:block absolute left-[7%] top-16 w-40 pointer-events-none" aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                        <ellipse key={i} cx={33 + i * 22} cy="52" rx="31" ry="49" fill="none" stroke="#7DD3FC" strokeWidth="3" opacity=".8" />
+                    ))}
+                </svg>
+                <Estrella puntas={4} interior={0.55} color="#FBBF24" className="hidden lg:block w-16 right-[7%] top-20" />
+
+                <div className="relative max-w-[1200px] mx-auto">
+                    <div className="text-center max-w-[900px] mx-auto">
+                        <h2 className="text-3xl md:text-[44px] leading-tight uppercase text-[#061826]" style={fuenteTitulos}>
                             Grados de la Básica Primaria
                         </h2>
-                        <p className="text-slate-600 text-base md:text-lg mt-4 font-medium">
+                        <p className="mt-4 max-w-[700px] mx-auto text-sm md:text-[15px] font-medium leading-relaxed text-slate-600">
                             Un recorrido continuo desde 1° hasta 5° grado que fortalece la autonomía, el trabajo en equipo y el pensamiento científico.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {gradosPrimaria.map((item, idx) => {
-                            const IconComponent = item.icon;
-                            return (
-                                <ScrollReveal key={item.grado} delay={idx * 100} distance="translate-y-6">
-                                    <div className="bg-white rounded-3xl p-7 shadow-xl border border-cyan-100 hover:shadow-2xl hover:border-cyan-300 transition-all duration-300 flex flex-col justify-between h-full group hover:-translate-y-1">
-                                        <div>
-                                            <div className="flex justify-between items-center mb-4">
-                                                <div className="flex items-center gap-3">
-                                                    <div className={`p-2.5 rounded-xl border ${item.iconColor} shadow-sm group-hover:scale-110 transition-transform duration-300`}>
-                                                        <IconComponent className="w-5 h-5" />
-                                                    </div>
-                                                    <h3 className="text-xl font-black text-slate-900">{item.grado}</h3>
-                                                </div>
-                                                <span className={`px-3 py-1 rounded-full text-xs font-black border ${item.badgeColor}`}>
-                                                    {item.edad}
-                                                </span>
-                                            </div>
-                                            <p className="text-slate-600 text-sm font-medium leading-relaxed">
-                                                {item.enfoque}
-                                            </p>
+                    <div className="mt-12 flex flex-wrap justify-center items-stretch gap-6 lg:gap-5 lg:flex-nowrap">
+                        {grados.map((g, i) => (
+                            <div
+                                key={g.nombre}
+                                className={`flex w-full max-w-[280px] sm:w-[224px] lg:flex-1 drop-shadow-[0_10px_22px_rgba(0,23,64,0.12)] ${i % 2 ? 'lg:translate-y-6' : ''}`}
+                            >
+                                <Estampilla color="#F0F5FA" className="flex w-full p-3">
+                                    <article className="relative flex w-full flex-col items-center rounded-lg bg-white px-3 pt-4 pb-4 text-center">
+                                        <div className="relative w-28 h-28">
+                                            <Estrella puntas={9} interior={0.82} color={g.color} className="inset-0 w-full h-full" />
+                                            <span className="absolute inset-0 flex items-center justify-center text-4xl" style={{ ...fuenteTitulos, color: g.texto }}>
+                                                {g.num}
+                                            </span>
                                         </div>
-                                        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-extrabold text-cyan-600">
-                                            <CheckCircle2 className="w-4 h-4 text-cyan-500" />
-                                            <span>Formación Integral Salesiana</span>
-                                        </div>
-                                    </div>
-                                </ScrollReveal>
-                            );
-                        })}
+                                        <h3 className="mt-2 text-[26px] text-[#061826]" style={fuenteTitulos}>{g.nombre}</h3>
+                                        <span className="mt-2 rounded-full bg-[#E0F2FE] px-4 py-1 text-xs font-extrabold text-[#003C8F]">{g.edad}</span>
+                                        <p className="mt-5 text-[12.5px] font-medium leading-relaxed text-slate-600">{g.enfoque}</p>
+                                        <span className="mt-auto pt-6 text-[10px] font-bold text-[#003C8F]">✓ Formación Integral Salesiana</span>
+                                    </article>
+                                </Estampilla>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
 
-            {/* 3. PILARES PEDAGÓGICOS PRIMARIA */}
-            <section className="py-20 md:py-28 bg-white relative z-10">
-                <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-[120px]">
-                    <div className="text-center max-w-3xl mx-auto mb-16">
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-100 text-violet-800 font-extrabold text-xs tracking-[3px] uppercase mb-4 border border-violet-200">
-                            <Sparkles className="w-4 h-4 text-violet-600" />
-                            FORTALEZAS Y ÁREAS DE ENFOQUE
-                        </span>
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                            Áreas de Enfoque y Fortalezas
-                        </h2>
-                    </div>
+            {/* 4. ADMISIONES */}
+            <section className="bg-white px-6 pt-10 pb-16 md:pt-16">
+                <div className="max-w-[1200px] mx-auto">
+                    <Estampilla color="#800A15" className="px-6 py-14 md:py-20 text-center">
+                        <Estrella puntas={16} interior={0.82} color="rgba(255,255,255,.12)" className="w-40 left-12 top-1/3 hidden md:block" />
+                        <Estrella color="#FBBF24" className="w-10 md:w-14 right-10 md:right-24 top-6 md:top-16" />
+                        <svg viewBox="-4 -4 116 28" className="absolute right-16 bottom-10 w-28 hidden md:block" aria-hidden="true">
+                            <path d="M 0 20 L 18 0 L 36 20 L 54 0 L 72 20 L 90 0 L 108 20" fill="none" stroke="#FBBF24" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {pilaresPrimaria.map((pilar, idx) => {
-                            const IconComponent = pilar.icon;
-                            return (
-                                <ScrollReveal key={pilar.titulo} delay={idx * 120} distance="translate-y-6">
-                                    <div className="p-8 rounded-3xl bg-gradient-to-br from-cyan-50/50 via-blue-50/40 to-violet-50/40 border border-cyan-100 hover:border-cyan-300 transition-all duration-300 flex items-start gap-5 group hover:-translate-y-1 shadow-lg shadow-cyan-500/5">
-                                        <div className={`p-4 rounded-2xl ${pilar.color} group-hover:scale-110 transition-transform duration-300 shrink-0 border`}>
-                                            <IconComponent className="w-7 h-7" />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-bold text-slate-900 mb-2">{pilar.titulo}</h3>
-                                            <p className="text-slate-600 text-sm font-medium leading-relaxed">{pilar.desc}</p>
-                                        </div>
-                                    </div>
-                                </ScrollReveal>
-                            );
-                        })}
-                    </div>
-                </div>
-            </section>
-
-            {/* 4. BANNER FINAL ADMISIONES PRIMARIA */}
-            <section className="py-20 bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-700 text-white relative overflow-hidden">
-                <div className="max-w-5xl mx-auto px-6 text-center relative z-10 space-y-6">
-                    <h2 className="text-3xl md:text-5xl font-black tracking-tight drop-shadow-md">
-                        ¡Construye el futuro académico de tus hijos con la familia COLSIH!
-                    </h2>
-                    <p className="text-cyan-100 text-base md:text-xl font-medium max-w-2xl mx-auto">
-                        Inscripciones abiertas con cupos disponibles para Primero (1°) y Segundo (2°).
-                    </p>
-                    <div className="pt-4">
-                        <Link
-                            href="/admisiones"
-                            className="inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-white text-slate-900 font-black text-sm md:text-base shadow-2xl hover:scale-105 transition-all duration-300 hover:bg-cyan-50"
-                        >
-                            <span>Solicitar Admisión a Primaria</span>
-                            <ArrowRight className="w-5 h-5 text-cyan-600" />
-                        </Link>
-                    </div>
+                        <div className="relative max-w-[900px] mx-auto">
+                            <h2 className="text-2xl md:text-[40px] leading-[1.15] uppercase text-white" style={fuenteTitulos}>
+                                ¡Construye el futuro académico de tus hijos con la familia COLSIH!
+                            </h2>
+                            <p className="mt-6 text-sm md:text-base font-medium text-[#FEE4E7]">
+                                Inscripciones abiertas con cupos disponibles para Primero (1°) y Segundo (2°).
+                            </p>
+                            <Link href="/admisiones" className="mt-8 inline-block px-8 py-4 rounded-full bg-[#FBBF24] text-[#061826] text-sm font-black hover:scale-105 transition-transform">
+                                Solicitar Admisión a Primaria →
+                            </Link>
+                        </div>
+                    </Estampilla>
                 </div>
             </section>
         </AppLayout>
